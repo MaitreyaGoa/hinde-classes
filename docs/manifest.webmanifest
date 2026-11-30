@@ -20,6 +20,7 @@
   "shortcuts": [
     {"name": "Learning Games", "short_name": "Games", "url": "/games/?source=pwa", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Student Portal", "short_name": "Portal", "url": "/app/?source=pwa", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Goa Board Syllabus 2026-27", "short_name": "Syllabus", "url": "/syllabus/?source=pwa", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Online Tests", "short_name": "Tests", "url": "/tests/?source=pwa", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
