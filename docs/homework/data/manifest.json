@@ -79,6 +79,71 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-6-symmetry"
+   },
+   {
+    "id": "6GB-m-symmetry-2",
+    "subject": "Mathematics",
+    "chapter": "Symmetry",
+    "ws": 2,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-symmetry-2",
+    "questions": 28,
+    "minutes": 120,
+    "seq": 7,
+    "game": "class-6-symmetry"
+   },
+   {
+    "id": "6GB-m-other-side-of-zero-1",
+    "subject": "Mathematics",
+    "chapter": "The Other Side of Zero (Integers)",
+    "ws": 1,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-other-side-of-zero-1",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 8,
+    "game": "class-6-the-other-side-of-zero"
+   },
+   {
+    "id": "6GB-m-other-side-of-zero-2",
+    "subject": "Mathematics",
+    "chapter": "The Other Side of Zero (Integers)",
+    "ws": 2,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-other-side-of-zero-2",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 9,
+    "game": "class-6-the-other-side-of-zero"
+   },
+   {
+    "id": "6GB-m-other-side-of-zero-3",
+    "subject": "Mathematics",
+    "chapter": "The Other Side of Zero (Integers)",
+    "ws": 3,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-other-side-of-zero-3",
+    "questions": 23,
+    "minutes": 120,
+    "seq": 10,
+    "game": "class-6-the-other-side-of-zero"
+   },
+   {
+    "id": "6GB-m-perimeter-area-3",
+    "subject": "Mathematics",
+    "chapter": "Perimeter and Area",
+    "ws": 3,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-perimeter-area-3",
+    "questions": 19,
+    "minutes": 120,
+    "seq": 11,
+    "game": "class-6-perimeter-and-area"
    }
   ],
   "7GB": [
@@ -180,6 +245,106 @@
     },
     "seq": 6,
     "game": "class-7-operations-with-integers"
+   },
+   {
+    "id": "7GB-m-operations-with-integers-3",
+    "subject": "Mathematics",
+    "chapter": "Operations with Integers",
+    "ws": 3,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-operations-with-integers-3",
+    "questions": 26,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-operations-with-integers-3-x",
+      "questions": 31,
+      "minutes": 140
+     }
+    },
+    "seq": 7,
+    "game": "class-7-operations-with-integers"
+   },
+   {
+    "id": "7GB-m-finding-common-ground-1",
+    "subject": "Mathematics",
+    "chapter": "Finding Common Ground (Prime Factorisation, Common Factors and HCF)",
+    "ws": 1,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-finding-common-ground-1",
+    "questions": 25,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-finding-common-ground-1-x",
+      "questions": 29,
+      "minutes": 135
+     }
+    },
+    "seq": 8,
+    "game": "class-7-hcf-lcm-common-ground"
+   },
+   {
+    "id": "7GB-m-finding-common-ground-2",
+    "subject": "Mathematics",
+    "chapter": "Finding Common Ground (LCM, and HCF × LCM)",
+    "ws": 2,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-finding-common-ground-2",
+    "questions": 24,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-finding-common-ground-2-x",
+      "questions": 28,
+      "minutes": 135
+     }
+    },
+    "seq": 9,
+    "game": "class-7-hcf-lcm-common-ground"
+   },
+   {
+    "id": "7GB-m-beyond-the-point-1",
+    "subject": "Mathematics",
+    "chapter": "Another Peek Beyond the Point (Decimals – Multiplication)",
+    "ws": 1,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-beyond-the-point-1",
+    "questions": 27,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-beyond-the-point-1-x",
+      "questions": 31,
+      "minutes": 135
+     }
+    },
+    "seq": 10,
+    "game": "class-7-decimals-beyond-the-point"
+   },
+   {
+    "id": "7GB-m-beyond-the-point-2",
+    "subject": "Mathematics",
+    "chapter": "Another Peek Beyond the Point (Decimals – Division)",
+    "ws": 2,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-beyond-the-point-2",
+    "questions": 26,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-beyond-the-point-2-x",
+      "questions": 30,
+      "minutes": 135
+     }
+    },
+    "seq": 11,
+    "game": "class-7-decimals-beyond-the-point"
    }
   ],
   "7ICSE": [
@@ -260,6 +425,71 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-8-fractions-in-disguise"
+   },
+   {
+    "id": "7ICSE-m-percent-2",
+    "subject": "Mathematics",
+    "chapter": "Percent and Percentage",
+    "ws": 2,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-percent-2",
+    "questions": 25,
+    "minutes": 115,
+    "seq": 7,
+    "game": "class-8-fractions-in-disguise"
+   },
+   {
+    "id": "7ICSE-m-profit-loss-1",
+    "subject": "Mathematics",
+    "chapter": "Profit, Loss and Discount",
+    "ws": 1,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-profit-loss-1",
+    "questions": 23,
+    "minutes": 120,
+    "seq": 8,
+    "game": null
+   },
+   {
+    "id": "7ICSE-m-profit-loss-2",
+    "subject": "Mathematics",
+    "chapter": "Profit, Loss and Discount",
+    "ws": 2,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-profit-loss-2",
+    "questions": 21,
+    "minutes": 120,
+    "seq": 9,
+    "game": null
+   },
+   {
+    "id": "7ICSE-m-simple-interest-1",
+    "subject": "Mathematics",
+    "chapter": "Simple Interest",
+    "ws": 1,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-simple-interest-1",
+    "questions": 21,
+    "minutes": 120,
+    "seq": 10,
+    "game": null
+   },
+   {
+    "id": "7ICSE-m-simple-interest-2",
+    "subject": "Mathematics",
+    "chapter": "Simple Interest",
+    "ws": 2,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-simple-interest-2",
+    "questions": 20,
+    "minutes": 120,
+    "seq": 11,
+    "game": null
    }
   ],
   "8GB": [
@@ -354,6 +584,71 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-8-fractions-in-disguise"
+   },
+   {
+    "id": "8GB-m-fractions-in-disguise-3",
+    "subject": "Mathematics",
+    "chapter": "Fractions in Disguise (Percentages)",
+    "ws": 3,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-fractions-in-disguise-3",
+    "questions": 24,
+    "minutes": 115,
+    "seq": 7,
+    "game": "class-8-fractions-in-disguise"
+   },
+   {
+    "id": "8GB-m-pythagoras-1",
+    "subject": "Mathematics",
+    "chapter": "The Baudhāyana-Pythagoras Theorem",
+    "ws": 1,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-pythagoras-1",
+    "questions": 27,
+    "minutes": 115,
+    "seq": 8,
+    "game": "class-8-baudhayana-pythagoras-theorem"
+   },
+   {
+    "id": "8GB-m-pythagoras-2",
+    "subject": "Mathematics",
+    "chapter": "The Baudhāyana-Pythagoras Theorem",
+    "ws": 2,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-pythagoras-2",
+    "questions": 27,
+    "minutes": 120,
+    "seq": 9,
+    "game": "class-8-baudhayana-pythagoras-theorem"
+   },
+   {
+    "id": "8GB-m-proportional-reasoning-2-1",
+    "subject": "Mathematics",
+    "chapter": "Proportional Reasoning – 2",
+    "ws": 1,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-proportional-reasoning-2-1",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 10,
+    "game": "class-8-proportional-reasoning"
+   },
+   {
+    "id": "8GB-m-proportional-reasoning-2-2",
+    "subject": "Mathematics",
+    "chapter": "Proportional Reasoning – 2",
+    "ws": 2,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-proportional-reasoning-2-2",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 11,
+    "game": "class-8-proportional-reasoning"
    }
   ],
   "9GB": [
@@ -420,7 +715,7 @@
     "questions": 18,
     "minutes": 120,
     "seq": 5,
-    "game": "class-10-probability"
+    "game": "class-9-probability"
    },
    {
     "id": "9GB-m-herons-formula-1",
@@ -433,7 +728,72 @@
     "questions": 14,
     "minutes": 120,
     "seq": 6,
-    "game": null
+    "game": "class-9-herons-formula"
+   },
+   {
+    "id": "9GB-m-herons-formula-2",
+    "subject": "Mathematics",
+    "chapter": "Heron's Formula",
+    "ws": 2,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-herons-formula-2",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 7,
+    "game": "class-9-herons-formula"
+   },
+   {
+    "id": "9GB-m-probability-2",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "ws": 2,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-probability-2",
+    "questions": 24,
+    "minutes": 120,
+    "seq": 8,
+    "game": "class-9-probability"
+   },
+   {
+    "id": "9GB-m-statistics-3",
+    "subject": "Mathematics",
+    "chapter": "Statistics",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-statistics-3",
+    "questions": 23,
+    "minutes": 120,
+    "seq": 9,
+    "game": "class-9-weighted-averages-and-data"
+   },
+   {
+    "id": "9GB-m-surface-areas-volumes-3",
+    "subject": "Mathematics",
+    "chapter": "Surface Areas and Volumes",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-surface-areas-volumes-3",
+    "questions": 27,
+    "minutes": 120,
+    "seq": 10,
+    "game": "class-9-surface-area-and-volume"
+   },
+   {
+    "id": "9GB-m-probability-3",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-probability-3",
+    "questions": 22,
+    "minutes": 120,
+    "seq": 11,
+    "game": "class-9-probability"
    }
   ],
   "9CBSE": [
@@ -535,6 +895,106 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-9-quadrilaterals"
+   },
+   {
+    "id": "9CBSE-m-quadrilaterals-2",
+    "subject": "Mathematics",
+    "chapter": "Quadrilaterals (Ch 12)",
+    "ws": 2,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-quadrilaterals-2",
+    "questions": 26,
+    "minutes": 120,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-quadrilaterals-2-x",
+      "questions": 31,
+      "minutes": 145
+     }
+    },
+    "seq": 7,
+    "game": "class-9-quadrilaterals"
+   },
+   {
+    "id": "9CBSE-m-propositions-1",
+    "subject": "Mathematics",
+    "chapter": "Propositions and their Converses (Ch 9)",
+    "ws": 1,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-propositions-1",
+    "questions": 26,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-propositions-1-x",
+      "questions": 30,
+      "minutes": 135
+     }
+    },
+    "seq": 8,
+    "game": "class-9-propositions-and-converses"
+   },
+   {
+    "id": "9CBSE-m-propositions-2",
+    "subject": "Mathematics",
+    "chapter": "Propositions and their Converses (Ch 9)",
+    "ws": 2,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-propositions-2",
+    "questions": 26,
+    "minutes": 110,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-propositions-2-x",
+      "questions": 30,
+      "minutes": 130
+     }
+    },
+    "seq": 9,
+    "game": "class-9-propositions-and-converses"
+   },
+   {
+    "id": "9CBSE-m-understanding-data-1",
+    "subject": "Mathematics",
+    "chapter": "How Quantities Combine: Understanding Data (Ch 10)",
+    "ws": 1,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-understanding-data-1",
+    "questions": 24,
+    "minutes": 120,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-understanding-data-1-x",
+      "questions": 29,
+      "minutes": 145
+     }
+    },
+    "seq": 10,
+    "game": "class-9-weighted-averages-and-data"
+   },
+   {
+    "id": "9CBSE-m-understanding-data-2",
+    "subject": "Mathematics",
+    "chapter": "How Quantities Combine: Understanding Data (Ch 10)",
+    "ws": 2,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-understanding-data-2",
+    "questions": 22,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-understanding-data-2-x",
+      "questions": 26,
+      "minutes": 140
+     }
+    },
+    "seq": 11,
+    "game": "class-9-weighted-averages-and-data"
    }
   ],
   "10GB": [
@@ -615,6 +1075,71 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-10-coordinate-geometry"
+   },
+   {
+    "id": "10GB-m-coordinate-geometry-2",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-coordinate-geometry-2",
+    "questions": 22,
+    "minutes": 115,
+    "seq": 7,
+    "game": "class-10-coordinate-geometry"
+   },
+   {
+    "id": "10GB-m-triangles-2",
+    "subject": "Mathematics",
+    "chapter": "Triangles (Similarity)",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-triangles-2",
+    "questions": 20,
+    "minutes": 115,
+    "seq": 8,
+    "game": "class-10-triangles"
+   },
+   {
+    "id": "10GB-m-trigonometry-1",
+    "subject": "Mathematics",
+    "chapter": "Introduction to Trigonometry",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-trigonometry-1",
+    "questions": 21,
+    "minutes": 115,
+    "seq": 9,
+    "game": "class-10-trigonometry"
+   },
+   {
+    "id": "10GB-m-trigonometry-2",
+    "subject": "Mathematics",
+    "chapter": "Introduction to Trigonometry",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-trigonometry-2",
+    "questions": 21,
+    "minutes": 115,
+    "seq": 10,
+    "game": "class-10-trigonometry"
+   },
+   {
+    "id": "10GB-m-polynomials-1",
+    "subject": "Mathematics",
+    "chapter": "Polynomials",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-polynomials-1",
+    "questions": 21,
+    "minutes": 115,
+    "seq": 11,
+    "game": "class-10-polynomials"
    }
   ],
   "10ADV": [
@@ -695,6 +1220,71 @@
     "minutes": 120,
     "seq": 6,
     "game": "class-10-heights-and-distances"
+   },
+   {
+    "id": "10ADV-m-real-numbers-polynomials-1",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers and Polynomials – Board Challenge",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-real-numbers-polynomials-1",
+    "questions": 18,
+    "minutes": 120,
+    "seq": 7,
+    "game": "class-10-polynomials"
+   },
+   {
+    "id": "10ADV-m-areas-related-to-circles-1",
+    "subject": "Mathematics",
+    "chapter": "Areas Related to Circles – Board Challenge",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-areas-related-to-circles-1",
+    "questions": 15,
+    "minutes": 120,
+    "seq": 8,
+    "game": "class-10-areas-related-to-circles"
+   },
+   {
+    "id": "10ADV-m-trigonometry-2",
+    "subject": "Mathematics",
+    "chapter": "Introduction to Trigonometry – Board Challenge",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-trigonometry-2",
+    "questions": 17,
+    "minutes": 120,
+    "seq": 9,
+    "game": "class-10-trigonometry"
+   },
+   {
+    "id": "10ADV-m-coordinate-geometry-2",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry – Board Challenge",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-coordinate-geometry-2",
+    "questions": 18,
+    "minutes": 120,
+    "seq": 10,
+    "game": "class-10-coordinate-geometry"
+   },
+   {
+    "id": "10ADV-m-surface-areas-volumes-1",
+    "subject": "Mathematics",
+    "chapter": "Surface Areas and Volumes – Board Challenge",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-surface-areas-volumes-1",
+    "questions": 15,
+    "minutes": 120,
+    "seq": 11,
+    "game": "class-10-surface-areas-and-volumes"
    }
   ]
  }
