@@ -54,6 +54,7 @@ td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n{width:34px;color:var(--mute);font-weight:600}
 td.m{width:56px;text-align:right;font-weight:700;color:var(--teal)}
 tr.tot td{font-weight:700;border-bottom:0}
+.mon{display:inline-block;font:600 11px Inter,sans-serif;color:var(--mute);background:rgba(11,79,74,.07);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .del{display:block;font-size:12.5px;color:var(--warn);margin-top:2px}
 .game{display:inline-block;font:600 12px Inter,sans-serif;color:#fff;background:var(--coral);text-decoration:none;border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
 .grp{font:700 13px Poppins,sans-serif;color:var(--teal2);padding-top:12px!important}
@@ -85,7 +86,7 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
   <section class="glass tools noprint">
     <input id="q" type="search" placeholder="🔍  Search a chapter or topic, e.g. Trigonometry, Electricity, Banking" autocomplete="off">
     <div class="chips" id="cls"></div>
-    <div class="legend"><span class="badge b-official">✓ Official 2026-27</span> checked against the Board's PDF
+    <div class="legend"><span class="badge b-official">✓ Official 2026-27</span> read from the Board / SCERT official file
       <span class="badge b-compiled">2026-27 Board table</span> from the Board's 2026-27 subject tables
       <span class="badge b-book">Textbook chapters</span> term split / marks still to be added</div>
   </section>
@@ -98,6 +99,7 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
     <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px">
       <li><a href="https://www.gbshse.in/" target="_blank" rel="noopener">GBSHSE – gbshse.in</a> → Study Material (syllabus, assessment scheme and model papers for Std 9–12)</li>
       <li><a href="https://scert.goa.gov.in/?page_id=346" target="_blank" rel="noopener">SCERT Goa – Circulars</a> (Std 6–8 academic calendars, SE-1 / SE-2 sample papers and date sheets)</li>
+      <li><a href="https://drive.google.com/drive/folders/1oWWpdDSn-ASqTSFcN-BvX1F8Mk1qHmTU" target="_blank" rel="noopener">SCERT Goa – Academic Calendars 2026-27 (Grades 1–8)</a>, one file per subject; revised calendars per SCERT letter of 19.08.2026</li>
       <li><a href="https://scert.goa.gov.in/?page_id=2140" target="_blank" rel="noopener">SCERT Goa – Textbooks for Class I to VIII</a></li>
     </ul>
     <p class="note">Last checked: 1 December 2026 · Prepared by Hinde Classes, Bicholim · Questions? WhatsApp <a href="https://wa.me/917358425108">7358425108</a></p>
@@ -112,57 +114,105 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
    chapters: [n, title, marks, deleted-topics, game-slug]  ·  {g:"heading"} starts a group */
 const GBSHSE = "https://www.gbshse.in/";
 const SCERT_CIRC = "https://scert.goa.gov.in/?page_id=346";
+const SCERT_G6 = "https://drive.google.com/drive/folders/1BnVPpkRcykGGaVRurr5ETXR_6x4KtbJ1";
+const SCERT_G7 = "https://drive.google.com/drive/folders/12NxFzTex-WIxr9PkyPU6rE6bvoYqGBic";
+const SCERT_G8 = "https://drive.google.com/drive/folders/1dOpPbk4RrR9_m2WNxsM3cUTMAaodmGbJ";
 const MATHS10_PDF = "https://www.gbshse.in/Admin_website_api/Files/study_material/77803-mathematics(e)-grade-10----(basic-and-standard)-2026---2027.pdf";
 const BIO12_PDF = "https://www.gbshse.in/Admin_website_api/Files/study_material/547005-biology-syllabus-std-xii-2026-27-updated-on-5-th-july-(1).pdf";
 const ssc = "Goa Board SSC 2026-27 subject tables";
 const hssc = "Goa Board HSSC 2026-27 subject tables";
 
 const DATA = [
-{std: 6, title: "Std 6", board: "SCERT Goa (Middle Stage)", facts: [["Exams", "School-level: Summative Evaluation SE-1 (October) and SE-2 (end of year), common papers set by SCERT"], ["Books", "NCERT books printed for Goa by the Directorate of Education (Maths: Ganita Prakash, Science: Curiosity); Marathi/Konkani by SCERT"], ["Term split", "SCERT academic calendar 2026-27 (circular dated 08/06/2026, revised 19/08/2026)"]],
+{std: 6, title: "Std 6", board: "SCERT Goa (Middle Stage)", facts: [["Semester I", "1 Apr – 10 Oct 2026 · SE-1 exam 5–10 Oct 2026"], ["Semester II", "12 Oct 2026 – 24 Mar 2027 · SE-2 exam 11–17 Mar 2027"], ["Papers", "Common SE papers set by SCERT; most subjects 50 marks per semester"], ["Source", "SCERT Goa Academic Calendar 2026-27, Grade 6 (one file per subject)"]],
  subjects: [
-  {name: "Mathematics", book: "Ganita Prakash – Grade 6", status: "book", src: ["SCERT Goa textbook list · NCERT Ganita Prakash 6", "https://scert.goa.gov.in/?page_id=298"], chapters: [
-    [1,"Patterns in Mathematics"],[2,"Lines and Angles"],[3,"Number Play"],[4,"Data Handling and Presentation"],[5,"Prime Time"],
-    [6,"Perimeter and Area",null,null,"class-6-perimeter-and-area"],[7,"Fractions",null,null,"class-6-fractions"],[8,"Playing with Constructions"],
-    [9,"Symmetry",null,null,"class-6-symmetry"],[10,"The Other Side of Zero",null,null,"class-6-the-other-side-of-zero"]]},
-  {name: "Science", book: "Curiosity – Grade 6", status: "book", src: ["SCERT Goa textbook list · NCERT Curiosity 6", "https://scert.goa.gov.in/?page_id=298"], chapters: [
-    [1,"The Wonderful World of Science"],[2,"Diversity in the Living World"],[3,"Mindful Eating: A Path to a Healthy Body"],[4,"Exploring Magnets"],
-    [5,"Measurement of Length and Motion"],[6,"Materials Around Us"],[7,"Temperature and its Measurement"],[8,"A Journey through States of Water"],
-    [9,"Methods of Separation in Everyday Life"],[10,"Living Creatures: Exploring their Characteristics"],[11,"Nature's Treasures"],[12,"Beyond Earth"]]},
-  {name: "Social Science", book: "Prescribed Social Science textbook, Grade 6", status: "book", pending: "Chapter list and SE-1 / SE-2 split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=298"]},
-  {name: "English", book: "Prescribed English textbook, Grade 6", status: "book", pending: "Unit list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=298"]},
-  {name: "Hindi · Marathi · Konkani · Sanskrit", book: "Hindi (NCERT); Sulabh Gomant Bharati (Marathi) and Sulabh Bharati (Konkani) by SCERT Goa; Sanskrit R3", status: "book", pending: "Lesson lists will be added from the SCERT academic calendars (Hindi R3 and Sanskrit R3 calendars: circular 12/06/2026).", src: ["SCERT Goa circulars", SCERT_CIRC]}
+  {name: "Mathematics", book: "Ganita Prakash – Grade 6", status: "scert", src: ["SCERT Goa – Grade 6 Mathematics Academic Calendar 2026-27", SCERT_G6], chapters: [
+    {g:"Semester I · SE-1 (5–10 Oct 2026)"},[1,"Patterns in Mathematics",null,null,null,"Jun"],[2,"Lines and Angles",8,null,null,"Jul"],[3,"Number Play",12,null,null,"Jul"],
+    [4,"Data Handling and Presentation",10,null,null,"Aug"],[5,"Prime Time",10,null,null,"Sep"],
+    {g:"Semester II · SE-2 (11–17 Mar 2027)"},[6,"Perimeter and Area",null,null,"class-6-perimeter-and-area","Oct–Nov"],[7,"Fractions",null,null,"class-6-fractions","Dec"],
+    [8,"Playing with Constructions",null,null,null,"Jan"],[9,"Symmetry",null,null,"class-6-symmetry","Feb"],[10,"The Other Side of Zero",null,null,"class-6-the-other-side-of-zero","Feb"]],
+   note: "Marks shown where the SCERT calendar gives them."},
+  {name: "Science", book: "Curiosity – Grade 6", status: "scert", src: ["SCERT Goa – Grade 6 Science Academic Calendar 2026-27", SCERT_G6], chapters: [
+    {g:"Semester I · SE-1 – 50 marks"},[1,"The Wonderful World of Science",5,null,null,"Jun"],[2,"Diversity in the Living World",9,null,null,"Jun"],
+    [3,"Mindful Eating: A Path to a Healthy Body",10,null,null,"Jul"],[4,"Exploring Magnets",8,null,null,"Jul"],[5,"Measurement of Length and Motion",9,null,null,"Aug"],[6,"Materials Around Us",9,null,null,"Sep"],
+    {g:"Semester II · SE-2 – 50 marks"},[7,"Temperature and its Measurement",5,null,null,"Nov"],[8,"A Journey through States of Water",10,null,null,"Nov–Dec"],
+    [9,"Methods of Separation in Everyday Life",9,null,null,"Dec"],[10,"Living Creatures: Exploring their Characteristics",10,null,null,"Jan"],[11,"Nature's Treasures",8,null,null,"Jan"],[12,"Beyond Earth",8,null,null,"Feb"]]},
+  {name: "Social Science", book: "Exploring Society: India and Beyond – Grade 6", status: "scert", src: ["SCERT Goa – Grade 6 Social Science Academic Calendar 2026-27", SCERT_G6], chapters: [
+    {g:"Semester I · SE-1"},[1,"Locating Places on the Earth",6,null,null,"Jun"],[4,"Timeline and Sources of History",4,null,null,"Jun"],[5,"India, That Is Bharat",6,null,null,"Jul"],
+    [8,"Unity in Diversity, or 'Many in the One'",7,null,null,"Jul"],[9,"Family and Community",5,null,null,"Aug"],[10,"Grassroots Democracy – Part 1: Governance",4,null,null,"Aug"],[13,"The Value of Work",null,null,null,"Sep"],
+    {g:"Semester II · SE-2"},[2,"Oceans and Continents",null,null,null,"Oct"],[3,"Landforms and Life",null,null,null,"Oct"],[6,"The Beginnings of Indian Civilisation"],[7,"India's Cultural Roots"],
+    [11,"Grassroots Democracy – Part 2: Local Government in Rural Areas"],[12,"Grassroots Democracy – Part 3: Local Government in Urban Areas",null,null,null,"Jan"],[14,"Economic Activities Around Us",null,null,null,"Feb"]],
+   note: "Chapters are taught in the order shown (not book order). Marks shown where the calendar gives them."},
+  {name: "English", book: "Poorvi – Grade 6", status: "scert", src: ["SCERT Goa – Grade 6 English Academic Calendar 2026-27", SCERT_G6], chapters: [
+    {g:"First Semester Examination (5–10 Oct 2026)"},["U1","Fables and Folk Tales – A Bottle of Dew",8,null,null,"Jun"],["U1","The Raven and the Fox",4],["U1","Rama to the Rescue",10,null,null,"Jul"],
+    ["U2","Friendship – The Unlikely Best Friends",6,null,null,"Jul"],["U2","A Friend's Prayer",2,null,null,"Aug"],["U2","The Chair",6,null,null,"Aug"],["U3","Nurturing Nature – Neem Baba",9,null,null,"Sep"],
+    {g:"Second Semester Examination (Mar 2027)"},["U3","Spices that Heal Us",4,null,null,"Oct"],["U3","What a Bird Thought",4,null,null,"Nov"],["U4","Sports and Wellness – Change of Heart",10,null,null,"Dec"],
+    ["U4","The Winner",3],["U4","Yoga – A Way of Life",5,null,null,"Jan"],["U5","Culture and Tradition – Hamara Bharat: Incredible India",4,null,null,"Jan"],["U5","The Kites",6,null,null,"Feb"],
+    ["U5","Ila Sachani: Embroidering Dreams with her Feet",9,null,null,"Feb"]],
+   note: "Each semester also tests grammar and writing skills."},
+  {name: "Languages (Konkani · Marathi · Hindi · Sanskrit · Urdu · Kannada)", book: "R1 Konkani / Marathi (SCERT Goa); R3 Hindi, Konkani, Marathi, Sanskrit, Urdu, Kannada", status: "book", pending: "SCERT has published a separate Grade 6 calendar for each language (R1 and R3) in the same folder – lesson lists will be added here.", src: ["SCERT Goa – Grade 6 Academic Calendar folder", SCERT_G6]}
  ]},
-{std: 7, title: "Std 7", board: "SCERT Goa (Middle Stage)", facts: [["Exams", "School-level: SE-1 (October) and SE-2 (end of year), common papers set by SCERT"], ["Books", "NCERT books printed for Goa (Maths: Ganita Prakash, Science: Curiosity); Marathi/Konkani by SCERT"], ["Term split", "SCERT academic calendar 2026-27 (08/06/2026, revised 19/08/2026)"]],
+{std: 7, title: "Std 7", board: "SCERT Goa (Middle Stage)", facts: [["Semester I", "1 Apr – 10 Oct 2026 · SE-1 exam 5–10 Oct 2026"], ["Semester II", "12 Oct 2026 – 24 Mar 2027 · SE-2 exam in March 2027"], ["Revised", "Maths and Social Science Semester II calendars were revised by SCERT (letter of 19.08.2026)"], ["Source", "SCERT Goa Academic Calendar 2026-27, Grade 7"]],
  subjects: [
-  {name: "Mathematics", book: "Ganita Prakash – Grade 7, Part 1 and Part 2", status: "book", src: ["NCERT Ganita Prakash 7 (Goa edition)", "https://scert.goa.gov.in/?page_id=300"], chapters: [
-    {g:"Part 1"},[1,"Large Numbers Around Us"],[2,"Arithmetic Expressions"],[3,"A Peek Beyond the Point"],[4,"Expressions using Letter-Numbers"],
-    [5,"Parallel and Intersecting Lines"],[6,"Number Play"],[7,"A Tale of Three Intersecting Lines"],[8,"Working with Fractions"],
-    {g:"Part 2"},[1,"Geometric Twins",null,null,"class-7-geometric-twins"],[2,"Operations with Integers",null,null,"class-7-operations-with-integers"],
-    [3,"Finding Common Ground",null,null,"class-7-hcf-lcm-common-ground"],[4,"Another Peek Beyond the Point",null,null,"class-7-decimals-beyond-the-point"],
-    [5,"Connecting the Dots…"],[6,"Constructions and Tilings",null,null,"class-7-constructions-and-tilings"],[7,"Finding the Unknown",null,null,"class-7-finding-the-unknown"]],
-   note: "Part 1 is usually taught for SE-1 and Part 2 for SE-2; follow your school's SCERT calendar."},
-  {name: "Science", book: "Curiosity – Grade 7", status: "book", src: ["NCERT Curiosity 7 (Goa edition)", "https://scert.goa.gov.in/?page_id=300"], chapters: [
-    [1,"The Ever-Evolving World of Science"],[2,"Exploring Substances: Acidic, Basic, and Neutral"],[3,"Electricity: Circuits and their Components"],
-    [4,"The World of Metals and Non-metals"],[5,"Changes Around Us: Physical and Chemical"],[6,"Adolescence: A Stage of Growth and Change"],
-    [7,"Heat Transfer in Nature"],[8,"Measurement of Time and Motion"],[9,"Life Processes in Animals"],[10,"Life Processes in Plants"],
-    [11,"Light: Shadows and Reflections"],[12,"Earth, Moon, and the Sun"]]},
-  {name: "Social Science", book: "Prescribed Social Science textbook, Grade 7", status: "book", pending: "Chapter list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=300"]},
-  {name: "English", book: "Prescribed English textbook, Grade 7", status: "book", pending: "Unit list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=300"]},
-  {name: "Hindi · Marathi · Konkani · Sanskrit", book: "Hindi (NCERT); Sulabh Bharati (Marathi / Konkani) by SCERT Goa; Sanskrit R3", status: "book", pending: "Lesson lists will be added from the SCERT academic calendars.", src: ["SCERT Goa circulars", SCERT_CIRC]}
+  {name: "Mathematics", book: "Ganita Prakash – Grade 7, Part 1 (Sem I) and Part 2 (Sem II)", status: "scert", src: ["SCERT Goa – Grade 7 Mathematics calendar + revised Semester II calendar 2026-27", SCERT_G7], chapters: [
+    {g:"Semester I · SE-1 – Part 1 · 50 marks"},[1,"Large Numbers Around Us",6,null,null,"Jun"],[2,"Arithmetic Expressions",9,null,null,"Jun"],[3,"A Peek Beyond the Point",7,null,null,"Jul"],
+    [4,"Expressions using Letter-Numbers",9,null,null,"Jul"],[5,"Parallel and Intersecting Lines",8,null,null,"Jul"],[6,"Number Play",4,null,null,"Jul"],
+    [7,"A Tale of Three Intersecting Lines","IA",null,null,"Sep"],[8,"Working with Fractions",7,null,null,"Sep"],
+    {g:"Semester II · SE-2 – Part 2"},[1,"Geometric Twins",null,null,"class-7-geometric-twins","Oct–Nov"],[2,"Operations with Integers",null,null,"class-7-operations-with-integers","Dec"],
+    [3,"Finding Common Ground",null,null,"class-7-hcf-lcm-common-ground","Dec"],[4,"Another Peek Beyond the Point",null,null,"class-7-decimals-beyond-the-point","Jan"],
+    [5,"Connecting the Dots…",null,null,null,"Jan"],[6,"Constructions and Tilings",null,null,"class-7-constructions-and-tilings","Feb"],[7,"Finding the Unknown",null,null,"class-7-finding-the-unknown","Feb"]],
+   note: "IA = internal assessment only (not in the SE-1 paper)."},
+  {name: "Science", book: "Curiosity – Grade 7", status: "scert", src: ["SCERT Goa – Grade 7 Science Academic Calendar 2026-27", SCERT_G7], chapters: [
+    {g:"Semester I · SE-1 – 50 marks"},[1,"The Ever-Evolving World of Science",4,null,null,"Jun"],[2,"Exploring Substances: Acidic, Basic, and Neutral",10,null,null,"Jun"],
+    [3,"Electricity: Circuits and their Components",9,null,null,"Jul"],[5,"Changes Around Us: Physical and Chemical",8,null,null,"Jul"],[6,"Adolescence: A Stage of Growth and Change",9,null,null,"Aug"],
+    [7,"Heat Transfer in Nature",10,null,null,"Sep"],
+    {g:"Semester II · SE-2"},[4,"The World of Metals and Non-metals",9,null,null,"Oct"],[8,"Measurement of Time and Motion",8,null,null,"Nov"],[9,"Life Processes in Animals",8,null,null,"Dec"],
+    [10,"Life Processes in Plants",8,null,null,"Dec–Jan"],[11,"Light: Shadows and Reflections",8,null,null,"Jan"],[12,"Earth, Moon, and the Sun",8,null,null,"Feb"]],
+   note: "Chapter 4 is taught at the start of Semester II."},
+  {name: "Social Science", book: "Exploring Society: India and Beyond – Grade 7, Part 1 (Sem I) and Part 2 (Sem II)", status: "scert", src: ["SCERT Goa – Grade 7 Social Science calendar + revised Semester II calendar 2026-27", SCERT_G7], chapters: [
+    {g:"Semester I · SE-1 – Part 1 · 50 marks"},[4,"New Beginnings: Cities and States",6,null,null,"Jun"],[5,"The Rise of Empires",6,null,null,"Jun"],[1,"Geographical Diversity of India",6,null,null,"Jul"],
+    [11,"From Barter to Money",4,null,null,"Jul"],[2,"Understanding the Weather",6,null,null,"Jul"],[9,"From the Rulers to the Ruled: Types of Governments",4,null,null,"Jul"],
+    [6,"The Age of Reorganisation",6,null,null,"Aug"],[7,"The Gupta Era: An Age of Tireless Creativity",6,null,null,"Aug"],[3,"Climates of India",6,null,null,"Sep"],
+    {g:"Semester II · SE-2 – Part 2"},[1,"The Story of Indian Farming",null,null,null,"Oct"],[2,"India and Her Neighbours",null,null,null,"Nov–Dec"],[3,"Empires and Kingdoms: 6th to 10th Centuries",null,null,null,"Dec"],
+    [4,"Turning Tides: 11th and 12th Centuries",null,null,null,"Jan"],[5,"India, a Home to Many",null,null,null,"Jan"],[6,"The State, the Government, and You",null,null,null,"Jan–Feb"],
+    [7,"Infrastructure: Engine of India's Development",null,null,null,"Feb"],[8,"Banks and the Magic of Finance",null,null,null,"Feb"]],
+   note: "Taught in the order shown. Part 1 chapters 8, 10 and 12 are not in the Semester I calendar."},
+  {name: "English", book: "Poorvi – Grade 7", status: "scert", src: ["SCERT Goa – Grade 7 English Academic Calendar 2026-27", SCERT_G7], chapters: [
+    {g:"First Semester Examination (5–10 Oct 2026)"},["U1","Learning Together",null,null,null,"Jun"],["U2","Wit and Humour",null,null,null,"Jul"],["U3","Dreams and Discoveries",null,null,null,"Sep"],
+    {g:"Second Semester Examination (Mar 2027)"},["U4","Travel and Adventure",null,null,null,"Nov"],["U5","Bravehearts",null,null,null,"Jan"]],
+   note: "Each unit has three lessons in Poorvi 7. Grammar and writing skills are tested in both semesters."},
+  {name: "Languages (Konkani · Marathi · Hindi · Sanskrit · Urdu · Kannada)", book: "R1 Konkani / Marathi (SCERT Goa); R3 Hindi, Konkani, Sanskrit, Urdu, Kannada", status: "book", pending: "Separate Grade 7 language calendars are in the SCERT folder – lesson lists will be added here.", src: ["SCERT Goa – Grade 7 Academic Calendar folder", SCERT_G7]}
  ]},
-{std: 8, title: "Std 8", board: "SCERT Goa (Middle Stage)", facts: [["Exams", "School-level: SE-1 (October) and SE-2 (end of year), common papers set by SCERT"], ["Books", "NCERT books printed for Goa (Maths: Ganita Prakash); Gomant Bharati (Marathi/Konkani) by SCERT"], ["Note", "Sanskrit Grade 8 second-term book uploaded by SCERT in Nov 2026"]],
+{std: 8, title: "Std 8", board: "SCERT Goa (Middle Stage)", facts: [["Semester I", "1 Apr – 10 Oct 2026 · SE-1 exam 5–10 Oct 2026"], ["Semester II", "12 Oct 2026 – 24 Mar 2027 · SE-2 exam in March 2027"], ["Revised", "Maths Semester II and Sanskrit calendars were revised by SCERT (letter of 19.08.2026)"], ["Source", "SCERT Goa Academic Calendar 2026-27, Grade 8"]],
  subjects: [
-  {name: "Mathematics", book: "Ganita Prakash – Grade 8, Part 1 and Part 2", status: "book", src: ["NCERT Ganita Prakash 8 (Goa edition)", "https://scert.goa.gov.in/?page_id=302"], chapters: [
-    {g:"Part 1"},[1,"A Square and A Cube"],[2,"Power Play"],[3,"A Story of Numbers"],[4,"Quadrilaterals"],[5,"Number Play"],
-    [6,"We Distribute, Yet Things Multiply",null,null,"class-8-algebra-play"],[7,"Proportional Reasoning–1",null,null,"class-8-proportional-reasoning"],
-    {g:"Part 2"},[1,"Fractions in Disguise",null,null,"class-8-fractions-in-disguise"],[2,"The Baudhāyana-Pythagoras Theorem",null,null,"class-8-baudhayana-pythagoras-theorem"],
-    [3,"Proportional Reasoning–2",null,null,"class-8-proportional-reasoning"],[4,"Exploring Some Geometric Themes",null,null,"class-8-geometric-themes"],
-    [5,"Tales by Dots and Lines",null,null,"class-8-tales-by-dots-and-lines"],[6,"Algebra Play",null,null,"class-8-algebra-play"],[7,"Area",null,null,"class-8-area"]],
-   note: "Part 1 is usually taught for SE-1 and Part 2 for SE-2; follow your school's SCERT calendar."},
-  {name: "Science", book: "Curiosity – Grade 8", status: "book", pending: "Chapter list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=302"]},
-  {name: "Social Science", book: "Prescribed Social Science textbook, Grade 8", status: "book", pending: "Chapter list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=302"]},
-  {name: "English", book: "Prescribed English textbook, Grade 8", status: "book", pending: "Unit list and SE split will be added from the SCERT academic calendar.", src: ["SCERT Goa textbook list", "https://scert.goa.gov.in/?page_id=302"]},
-  {name: "Hindi · Marathi · Konkani · Sanskrit", book: "Hindi (NCERT); Gomant Bharati (Marathi / Konkani) by SCERT Goa; Sanskrit (second-term book, Nov 2026)", status: "book", pending: "Lesson lists will be added from the SCERT academic calendars.", src: ["SCERT Goa circulars", SCERT_CIRC]}
+  {name: "Mathematics", book: "Ganita Prakash – Grade 8, Part 1 (Sem I) and Part 2 (Sem II)", status: "scert", src: ["SCERT Goa – Grade 8 Maths Semester 1 calendar + revised Semester II calendar 2026-27", SCERT_G8], chapters: [
+    {g:"Semester I · SE-1 – Part 1 · 50 marks"},[3,"A Story of Numbers",7,null,null,"Jun"],[5,"Number Play",10,null,null,"Jun–Jul"],[4,"Quadrilaterals",7,null,null,"Jul"],
+    [6,"We Distribute, Yet Things Multiply",7,null,"class-8-algebra-play","Jul–Aug"],[1,"A Square and A Cube",9,null,null,"Aug"],[2,"Power Play",10,"2.5 'Did you ever wonder…' – internal assessment only",null,"Aug–Sep"],
+    {g:"Semester II · SE-2 – Part 2"},[1,"Fractions in Disguise",null,null,"class-8-fractions-in-disguise","Oct–Nov"],[2,"The Baudhāyana-Pythagoras Theorem",null,null,"class-8-baudhayana-pythagoras-theorem","Nov–Dec"],
+    [3,"Proportional Reasoning–2",null,null,"class-8-proportional-reasoning","Dec"],[4,"Exploring Some Geometric Themes",null,null,"class-8-geometric-themes","Jan"],
+    [5,"Tales by Dots and Lines",null,null,"class-8-tales-by-dots-and-lines","Jan"],[6,"Algebra Play",null,null,"class-8-algebra-play","Feb"],[7,"Area",null,null,"class-8-area","Feb"]],
+   note: "Taught in the order shown. Part 1 Chapter 7 (Proportional Reasoning–1) is not in the Semester I calendar."},
+  {name: "Science", book: "Curiosity – Grade 8", status: "scert", src: ["SCERT Goa – Grade 8 Science Academic Calendar 2026-27", SCERT_G8], chapters: [
+    {g:"Semester I · SE-1"},[1,"Exploring the Investigative World of Science",4,null,null,"Jun"],[2,"The Invisible Living World: Beyond Our Naked Eye",8,null,null,"Jul"],
+    [3,"Health: The Ultimate Treasure",7,null,null,"Jul"],[4,"Electricity: Magnetic and Heating Effects",8,null,null,"Aug"],[5,"Exploring Forces",8,null,null,"Aug"],
+    [6,"Pressure, Winds, Storms, and Cyclones",8,null,null,"Aug"],[7,"Particulate Nature of Matter",null,null,null,"Sep"],
+    {g:"Semester II · SE-2"},[8,"Nature of Matter: Elements, Compounds, and Mixtures",7,null,null,"Oct"],[9,"The Amazing World of Solutes, Solvents, and Solutions",9,null,null,"Nov"],
+    [10,"Light: Mirrors and Lenses",9,null,null,"Dec"],[11,"Keeping Time with the Skies",8,null,null,"Dec"],[12,"How Nature Works in Harmony",8,null,null,"Jan"],
+    [13,"Our Home: Earth, a Unique Life Sustaining Planet",null,null,null,"Feb"]]},
+  {name: "Social Science", book: "Exploring Society: India and Beyond – Grade 8, Part 1 (Sem I) and Part 2 (Sem II)", status: "scert", src: ["SCERT Goa – Grade 8 Social Science calendar + Semester II calendar 2026-27", SCERT_G8], chapters: [
+    {g:"Semester I · SE-1 – Part 1 · 50 marks"},[1,"Natural Resources and their Use",6,null,null,"Jun"],[2,"Reshaping India's Political Map",11,null,null,"Jun–Jul"],[3,"The Rise of the Marathas",8,null,null,"Jul"],
+    [4,"The Colonial Era in India",8,null,null,"Jul–Aug"],[5,"Universal Franchise and India's Electoral System",7,null,null,"Aug"],[6,"The Parliamentary System: Legislature and Executive",6,null,null,"Sep"],
+    [7,"Factors of Production",4,null,null,"Sep"],
+    {g:"Semester II · SE-2 – Part 2"},[1,"World Geography: Some Glimpses",null,null,null,"Oct"],[2,"India's Long Road to Independence",null,null,null,"Nov–Dec"],
+    [3,"A Journey through Indian Architecture – Part I",null,null,null,"Dec"],[4,"The Role of the Judiciary in our Society",null,null,null,"Jan"],[5,"Citizenship: Rights and Duties",null,null,null,"Jan–Feb"],
+    [6,"Dynamics of Population",null,null,null,"Feb"],[7,"India's Urban Landscape",null,null,null,"Feb"],[8,"Cultural Currents: 13th to 17th Centuries",null,null,null,"Feb"]]},
+  {name: "English", book: "Poorvi – Grade 8", status: "scert", src: ["SCERT Goa – Grade 8 English Academic Calendar 2026-27", SCERT_G8], chapters: [
+    {g:"First Semester Examination (5–10 Oct 2026)"},["U1","Wit and Wisdom – The Wit that Won Hearts",7,null,null,"Jun"],["U1","A Concrete Example",6],["U1","Wisdom Paves the Way",7],
+    ["U2","Values and Dispositions – A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",6,null,null,"Jul"],["U2","Somebody's Mother",5],["U2","Verghese Kurien – I Too Had a Dream",6,null,null,"Aug"],
+    ["U3","Mystery and Magic – The Case of the Fifth Word",5,null,null,"Sep"],["U3","The Magic Brush of Dreams",3,null,null,"Sep"],
+    {g:"Second Semester Examination (Mar 2027)"},["U3","Spectacular Wonders",5,null,null,"Oct"],["U4","Environment – The Cherry Tree",6,null,null,"Nov"],["U4","Harvest Hymn",4,null,null,"Dec"],
+    ["U4","Waiting for the Rain",9],["U5","Science and Curiosity – Feathered Friend",7,null,null,"Jan"],["U5","Magnifying Glass",4],["U5","Paving the Path for Women in Indian Science",10,null,null,"Feb"]],
+   note: "Each semester also tests grammar and writing skills."},
+  {name: "Languages (Konkani · Marathi · Hindi · Sanskrit)", book: "Gomant Bharati – R1 Konkani / Marathi (SCERT Goa); R3 Hindi, Konkani, Marathi; Sanskrit (revised calendar and new second-term book)", status: "book", pending: "Separate Grade 8 language calendars are in the SCERT folder – lesson lists will be added here.", src: ["SCERT Goa – Grade 8 Academic Calendar folder", SCERT_G8]}
  ]},
 {std: 9, title: "Std 9", board: "GBSHSE (Goa Board)", facts: [["Exams", "Two semesters: Semester 1 (October 2026) and Semester 2 (March 2027), papers set by the Board"], ["Books", "Current Board textbooks; the Board plans to bring in the new NCERT books for Std 9–11 from 2027-28"], ["Assessment", "Each subject has a Board assessment scheme 2026-27 (portion, paper design, internal assessment)"]],
  subjects: [
@@ -287,7 +337,7 @@ const DATA = [
 /* ---------------- RENDER ---------------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BADGE = {official: ["b-official", "✓ Official 2026-27"], compiled: ["b-compiled", "2026-27 Board table"], book: ["b-book", "Textbook chapters"]};
+const BADGE = {official: ["b-official", "✓ Official 2026-27"], scert: ["b-official", "✓ SCERT calendar 2026-27"], compiled: ["b-compiled", "2026-27 Board table"], book: ["b-book", "Textbook chapters"]};
 let cur = (location.hash.match(/^#std(\d+)$/) || [])[1] || localStorage.getItem("hc_syl_std") || "10";
 const hl = (t, q) => q ? esc(t).replace(new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>") : esc(t);
 
@@ -295,8 +345,8 @@ function subjectCard(s, q, open) {
   const [bc, bt] = BADGE[s.status];
   const rows = (s.chapters || []).map(c => {
     if (!Array.isArray(c)) return `<tr><td colspan="3" class="grp">${esc(c.g)}</td></tr>`;
-    const [n, t, m, del, game] = c;
-    return `<tr><td class="n">${esc(n)}</td><td>${hl(t, q)}${game ? `<a class="game noprint" href="../games/${esc(game)}/" title="Practice game">🎮 Play</a>` : ""}${del ? `<span class="del">✂ Deleted: ${hl(del, q)}</span>` : ""}</td><td class="m">${m == null ? "" : esc(m)}</td></tr>`;
+    const [n, t, m, del, game, mon] = c;
+    return `<tr><td class="n">${esc(n)}</td><td>${hl(t, q)}${mon ? `<span class="mon">${esc(mon)}</span>` : ""}${game ? `<a class="game noprint" href="../games/${esc(game)}/" title="Practice game">🎮 Play</a>` : ""}${del ? `<span class="del">✂ Deleted: ${hl(del, q)}</span>` : ""}</td><td class="m">${m == null ? "" : esc(m)}</td></tr>`;
   }).join("");
   const hasMarks = (s.chapters || []).some(c => Array.isArray(c) && c[2] != null);
   return `<details class="glass subj" ${open ? "open" : ""}>
@@ -313,7 +363,7 @@ function subjectCard(s, q, open) {
 function classBlock(c, q, subs) {
   return `<section class="glass classhead" id="std${c.std}"><div class="kicker">${esc(c.board)}</div><h2>${esc(c.title)}</h2>
     <div class="facts">${c.facts.map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join("")}</div></section>
-    <div class="grid">${subs.map(s => subjectCard(s, q, !!q || s.status === "official")).join("")}</div>`;
+    <div class="grid">${subs.map(s => subjectCard(s, q, !!q || s.status === "official" || s.status === "scert")).join("")}</div>`;
 }
 const text = s => [s.name, s.book, s.note, ...(s.chapters || []).map(c => Array.isArray(c) ? c[1] + " " + (c[3] || "") : c.g)].join(" ").toLowerCase();
 function draw() {
