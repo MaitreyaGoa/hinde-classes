@@ -154,6 +154,41 @@ body:not(.staff) nav a{flex:1 1 auto;text-align:center}
 #busy.on{opacity:1;width:70%;transition:width 8s cubic-bezier(.1,.7,.3,1),opacity .2s}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;padding:12px 16px;max-width:90vw}
 @media(prefers-reduced-motion:no-preference){.tile,.stile{animation:rise .35s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+/* v3 admin: steps, undo bar, pop-up window, chapter map */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.steps a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px 8px 8px;font:600 14px Inter,sans-serif}
+.steps a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--teal);font-size:13px}
+.undo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:12;display:flex;gap:14px;align-items:center;padding:10px 10px 12px 16px;width:max-content;max-width:94vw;overflow:hidden;border-color:var(--teal);background:rgba(255,255,255,.96);font-size:14.5px}
+.undo button{flex:none;border:0;background:var(--teal);color:#fff;font:700 14px Inter,sans-serif;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+.undo i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--coral);transform-origin:left;animation:undo 10s linear forwards}
+@keyframes undo{to{transform:scaleX(0)}}
+@media(max-width:1024px){body.staff .undo{bottom:calc(84px + env(safe-area-inset-bottom))}}
+#modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:12px}
+#modal .mback{position:absolute;inset:0;background:rgba(10,30,28,.42)}
+#modal .mbox{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;padding:20px;background:rgba(255,255,255,.97)}
+#modal .mbox.wide{width:min(920px,100%);height:92vh;display:flex;flex-direction:column;gap:8px}
+#modal .mx{position:absolute;right:10px;top:10px;z-index:2;border:0;background:var(--pendbg);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--ink)}
+iframe.pv{flex:1;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:60vh}
+body.noscroll{overflow:hidden}
+li.hl{background:rgba(255,107,84,.09);border-radius:12px;padding-left:8px!important;padding-right:8px!important}
+.nm2{font-weight:700;color:var(--ink);text-decoration:none}.nm2:hover{text-decoration:underline}
+.stepline{font-weight:700;font-size:14px}
+.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:rgba(11,79,74,.1);font-size:12px;margin-left:2px}
+.cbtn.on .cnt{background:rgba(255,255,255,.25)}
+.cmap>div{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.cmap>div:first-child{border-top:0}
+.cmap b{flex:0 0 min(320px,100%);font-size:14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{min-width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;font:700 13px Inter,sans-serif;padding:0 6px;text-decoration:none;vertical-align:middle}
+.legend .dot{min-width:22px;height:22px;font-size:11px;border-radius:6px;margin-right:2px}
+.d-ok{background:var(--okbg);color:var(--ok)}.d-sub{background:var(--subbg);color:var(--sub)}.d-redo{background:var(--redobg);color:var(--redo)}.d-bad{background:var(--badbg);color:var(--bad)}
+.d-cur{background:var(--teal);color:#fff}.d-up{background:rgba(255,255,255,.85);border:1px dashed rgba(11,79,74,.35);color:var(--mute)}.d-off{background:#ececec;color:#8a9694}
+.legend{font-size:12.5px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;align-items:center}
+li.faded{opacity:.75}
+.qmore{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:8px;border-radius:12px;background:rgba(11,79,74,.06)}
+.chh{font:700 14px Poppins,sans-serif;color:var(--teal);padding-top:18px!important;border-top:0!important}
+.nmchip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pendbg);color:var(--pend);margin:4px 3px 0 0}.nmchip.on{background:var(--okbg);color:var(--ok)}
+.cbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 </style>
 </head>
 <body>
@@ -242,14 +277,14 @@ function sheetFor(user, id) {
   const e = (manifest.groups[user.group] || []).find(w => w.id === id);
   if (!e) return null;
   const v = user.variant && e.variants && e.variants[user.variant];
-  return Object.assign({date: id}, e, v || {});
+  return Object.assign({date: id}, e, v || {}, {_extra: !!v});
 }
 const wsTitle = w => `${w.chapter}${w.ws ? " · Worksheet " + w.ws : ""}`;
 const bySent = (a, b) => (a.sentAt || a.date || "").localeCompare(b.sentAt || b.date || "");
 const wsLink = (ws, name) => `${ws.file}.html?n=${encodeURIComponent(name||"")}`;
 const groupDates = g => (manifest.groups[g] || []).slice().sort((a,b) => a.seq - b.seq).map(w => w.id);
 function taskMsg(s, ws) {
-  return `Dear Parent,\nGreetings from Hinde Classes! 🙏\n\n📘 *New Home Task for ${s.name}*\n${ws.subject}: ${wsTitle(ws)}\n⏱ About 2 hours · ${ws.questions} questions\n\n📲 *Open it on the portal:* hindeclasses.com/homework\n   Username: *${s.username}* (password as given)\n\n✅ When finished, press *Submitted in class* or *Send photos on WhatsApp* in the portal (photos to 7358425108). The next worksheet is sent after this one is done.\n\nThank you for your support!\n– Maitreya Hinde\nHinde Classes, Bicholim | 7358425108`;
+  return `Dear Parent,\nGreetings from Hinde Classes! 🙏\n\n📘 *New Home Task for ${s.name}*\n${ws.subject}: ${wsTitle(ws)}\n⏱ About 2 hours · ${ws.questions} questions\n${ws.game ? `🎮 Practise after the worksheet: hindeclasses.com/games/${ws.game}/\n` : ""}\n📲 *Open it on the portal:* hindeclasses.com/homework\n   Username: *${s.username}* (password as given)\n\n✅ When finished, press *Submitted in class* or *Send photos on WhatsApp* in the portal (photos to 7358425108). The next worksheet is sent after this one is done.\n\nThank you for your support!\n– Maitreya Hinde\nHinde Classes, Bicholim | 7358425108`;
 }
 const waTo = (phone, text) => `https://wa.me/${phone91(phone)}?text=${encodeURIComponent(text)}`;
 
@@ -428,20 +463,28 @@ const avatar = (n, size) => `<div class="av" style="background:${avCol(n)}${size
 async function loadOverview() {
   const r = await api("adminOverview");
   OV = r; OV.byUser = {}; OV.requests = r.requests || [];
+  OV.v3 = Array.isArray(r.queue);                    // new backend: per-student queue changes + activity log
+  OV.log = r.log || []; OV.staff = r.staff || {};
   r.students = r.students.filter(s => s.group !== "CRASH10");   // crash-course students live in /crash10/
   r.students.forEach(s => {
     const asg = r.assignments.filter(a => a.username === s.username).sort(bySent);
     const items = asg.map(a => Object.assign({status:"Pending"}, r.status.find(x => x.username === s.username && x.date === a.date) || {}, a));
     const cur = items[items.length-1];
     const sent = new Set(asg.map(a => a.date));
-    const next = groupDates(s.group).filter(d => !sent.has(d)).slice(0, 5);
+    const qx = (r.queue || []).filter(q => q.username === s.username);
+    const skip = qx.filter(q => q.mode === "skip").map(q => q.date), hold = qx.filter(q => q.mode === "hold").map(q => q.date);
+    const top = qx.filter(q => q.mode === "top").sort((a, b) => String(b.at).localeCompare(String(a.at))).map(q => q.date);
+    const upcoming = groupDates(s.group).filter(d => !sent.has(d) && !skip.includes(d) && !hold.includes(d));
+    const nextAll = top.filter(d => upcoming.includes(d)).concat(upcoming.filter(d => !top.includes(d)));
     const done = items.filter(i => DONE.includes(i.status)).length;
     let state;
     if (cur && cur.status === "Submitted") state = "To check";
-    else if (!cur || DONE.includes(cur.status) || cur.status === "Not done") state = next.length ? "Ready" : "Up to date";
+    else if (!cur || DONE.includes(cur.status) || cur.status === "Not done") state = nextAll.length ? "Ready" : "Up to date";
     else state = cur.status === "Redo" ? "Redo" : "Working";
     const days = cur && cur.sentAt ? (Date.now() - new Date(cur.sentAt)) / 864e5 : 0;
-    OV.byUser[s.username] = {s, items, cur, next, done, pct: items.length ? Math.round(done/items.length*100) : 0, state, late: (state === "Working" || state === "Redo") && days > 2};
+    const late = (state === "Working" || state === "Redo") && days > 2;
+    OV.byUser[s.username] = {s, items, cur, nextAll, next: nextAll.slice(0, 5), left: nextAll.length, low: nextAll.length < 2,
+      skip, hold, top, done, pct: items.length ? Math.round(done/items.length*100) : 0, state, late, days: Math.floor(days), lateDays: Math.max(1, Math.floor(days - 2))};
   });
 }
 async function loadFees(force) {
@@ -460,175 +503,366 @@ function feeState(st, month) {
   if (paid >= st.fee) return {paid, due: 0, label: "Paid", cls: "Checked"};
   return {paid, due: st.fee - paid, label: paid ? "Part paid" : "Due", cls: paid ? "Redo" : "Notdone"};
 }
-const sendLink = (x, d, label, cls) => { const w = sheetFor(x.s, d);
-  return `<a class="btn ${cls||"wa"} sm" data-send="${esc(d)}" data-u="${esc(x.s.username)}" target="_blank" rel="noopener" href="${esc(waTo(x.s.parentPhone, taskMsg(x.s, w)))}">${label || "📲 Send"}</a>`; };
+
+/* ---------- shared admin bits: undo bar, pop-up window, preview, send ---------- */
+let undoTimer = null;
+function undoBar(msg, fn) {
+  let el = document.getElementById("undo"); if (el) el.remove(); clearTimeout(undoTimer);
+  el = document.createElement("div"); el.id = "undo"; el.className = "glass undo"; el.setAttribute("role", "status");
+  el.innerHTML = `<span>${esc(msg)}</span>${fn ? `<button type="button">↺ Undo</button>` : ""}<i></i>`;
+  document.body.append(el);
+  if (fn) el.querySelector("button").onclick = async () => {
+    el.remove(); clearTimeout(undoTimer);
+    try { await fn(); toast("Undone ↺"); } catch (e) { toast(e.message, true); }
+    OV = null; route();
+  };
+  undoTimer = setTimeout(() => el.remove(), 10000);
+}
+function modal(html, onClose) {
+  closeModal();
+  const m = document.createElement("div"); m.id = "modal";
+  m.innerHTML = `<div class="mback"></div><div class="mbox glass" role="dialog" aria-modal="true"><button class="mx" type="button" aria-label="Close">✕</button>${html}</div>`;
+  document.body.append(m); document.body.classList.add("noscroll");
+  m._close = () => { closeModal(); if (onClose) onClose(); };
+  m.querySelector(".mback").onclick = m._close; m.querySelector(".mx").onclick = m._close;
+  return m.querySelector(".mbox");
+}
+function closeModal() { const m = document.getElementById("modal"); if (m) m.remove(); document.body.classList.remove("noscroll"); }
+document.addEventListener("keydown", e => { const m = document.getElementById("modal"); if (e.key === "Escape" && m) m._close(); });
+// 👁 Preview opens the worksheet in a pop-up window on the same page
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-preview]"); if (!a) return; e.preventDefault();
+  const box = modal(`<div class="th" style="padding-right:46px;flex-wrap:wrap"><h2>${esc(a.dataset.title || "Preview")}</h2><a class="btn sec sm" href="${esc(a.dataset.preview)}" target="_blank" rel="noopener">Open full page ↗</a></div>
+    <iframe class="pv" src="${esc(a.dataset.preview)}" title="Worksheet preview"></iframe>`);
+  box.classList.add("wide");
+});
+const pv = (w, label, newTab) => newTab ? `<a href="${esc(w.file)}.html" target="_blank" rel="noopener">${label || "preview"}</a>`
+  : `<a class="btn sec sm" href="${esc(w.file)}.html" data-preview="${esc(w.file)}.html" data-title="${esc(wsTitle(w))}" title="Preview">${label || "👁 Preview"}</a>`;
+const extraChip = w => w && w._extra ? ` <span class="chip s-Redo" title="Includes the Extra Maths practice section">+ Extra</span>` : "";
+
+const sendLink = (x, d, label, cls, warn) => { const w = sheetFor(x.s, d); const nophone = !x.s.parentPhone;
+  return `<a class="btn ${cls||"wa"} sm" data-send="${esc(d)}" data-u="${esc(x.s.username)}" ${warn ? `data-warn="${esc(warn)}"` : ""} target="_blank" rel="noopener"
+    href="${esc(waTo(x.s.parentPhone, taskMsg(x.s, w)))}" title="${nophone ? "No parent number saved: WhatsApp will ask you to pick the contact" : "Opens WhatsApp with the parent message and puts the sheet on the student's portal"}">${label || "📲 Send"}${nophone ? " ⚠️" : ""}</a>`; };
 function wireSend(after) {
-  document.querySelectorAll("[data-send]").forEach(a => a.addEventListener("click", () => {
-    // WhatsApp opens in a new tab from the link itself; the send is recorded at the same time.
-    const x = OV.byUser[a.dataset.u];
-    api("adminAssign", {username: a.dataset.u, date: a.dataset.send})
-      .then(() => { toast(`Sent to ${x ? x.s.name : "student"}'s portal ✓`); OV = null; after(); })
-      .catch(e => toast(e.message, true));
+  document.querySelectorAll("[data-send]").forEach(a => a.addEventListener("click", e => {
+    if (a.dataset.warn && !a.dataset.sure) {            // first tap only warns
+      e.preventDefault(); a.dataset.sure = 1; const old = a.innerHTML; a.innerHTML = "Tap again to send"; toast(a.dataset.warn);
+      setTimeout(() => { delete a.dataset.sure; a.innerHTML = old; }, 4000); return;
+    }
+    const x = OV.byUser[a.dataset.u], d = a.dataset.send, w = x && sheetFor(x.s, d);
+    api("adminAssign", {username: a.dataset.u, date: d})
+      .then(() => { undoBar(`Sent “${w ? wsTitle(w) : d}” to ${x ? x.s.name : "student"} ✓`, () => api("adminUnassign", {username: a.dataset.u, date: d})); OV = null; if (after) after(); })
+      .catch(err => toast(err.message, true));
   }));
 }
-async function quickSet(x, it, status, extra) {
-  await api("adminSet", Object.assign({username: x.s.username, date: it.date, status, remark: it.remark || "", stars: it.stars || ""}, extra || {}));
+// Set a status (Checked / Redo / Not done) with a 10-second Undo
+async function doCheck(x, it, status, patch) {
+  const prev = {status: it.status || "Pending", remark: it.remark || "", stars: it.stars || ""};
+  await api("adminSet", Object.assign({username: x.s.username, date: it.date, status, remark: it.remark || "", stars: it.stars || ""}, patch || {}));
+  const w = sheetFor(x.s, it.date);
+  const what = status === "Checked" ? "checked ✓" : status === "Redo" ? "asked to redo ↺" : status === "Not done" ? "marked not done" : "saved";
+  undoBar(`${x.s.name}: ${what}${w ? " – " + wsTitle(w) : ""}`,
+    () => api("adminSet", {username: x.s.username, date: it.date, status: prev.status, remark: prev.remark, stars: prev.stars, undo: 1}));
+}
+const REDO_PICKS = ["Show all the steps", "Redo the questions marked wrong", "Finish every section", "Write neatly and add units"];
+const redoMsg = (s, w, note) => `Dear Parent, ${s.name}'s worksheet (${w ? w.subject + ": " + wsTitle(w) : ""}) needs to be done again: ${note}\nPlease submit it again on hindeclasses.com/homework. Thank you! – Maitreya Hinde, 7358425108`;
+function redoForm(x, it, after) {
+  const w = sheetFor(x.s, it.date);
+  const box = modal(`<h2 style="padding-right:40px">↺ Redo – ${esc(x.s.name)}</h2><p class="small mute" style="margin-top:0">${esc(w ? wsTitle(w) : "")}. The student and parent see this note on the portal.</p>
+    <div class="chips" style="margin-bottom:10px">${REDO_PICKS.map(p => `<button type="button" class="cbtn" data-pick="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+    <input id="rnote" maxlength="300" placeholder="Or write your own note" value="${esc(it.status === "Redo" ? it.remark || "" : "")}">
+    ${x.s.parentPhone ? `<label class="row small" style="margin:12px 0 0;font-weight:500;gap:8px;flex-wrap:nowrap"><input type="checkbox" id="rwa" style="width:22px;min-height:22px" checked> Also tell the parent on WhatsApp</label>` : ""}
+    <div class="row" style="margin-top:14px"><button class="btn coral" id="rgo">↺ Ask to redo</button><button class="btn sec" id="rno">Cancel</button></div>`);
+  box.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { $("#rnote").value = b.dataset.pick; box.querySelectorAll("[data-pick]").forEach(c => c.classList.toggle("on", c === b)); });
+  $("#rno").onclick = () => closeModal();
+  $("#rgo").onclick = async () => {
+    const note = $("#rnote").value.trim() || "Please redo it and submit again.";
+    if ($("#rwa") && $("#rwa").checked) window.open(waTo(x.s.parentPhone, redoMsg(x.s, w, note)), "_blank", "noopener");
+    $("#rgo").disabled = true;
+    try { await doCheck(x, it, "Redo", {remark: note}); closeModal(); OV = null; after(); } catch (e) { toast(e.message, true); $("#rgo").disabled = false; }
+  };
+}
+// Send to many students, one tap each
+function batchSend(list) {
+  let i = 0, n = 0;
+  const box = modal(`<div id="bs"></div>`, () => { OV = null; route(); });
+  const draw = () => {
+    const el = box.querySelector("#bs");
+    if (i >= list.length) {
+      el.innerHTML = `<h2>All done 🎉</h2><p>${n} worksheet${n === 1 ? "" : "s"} sent.</p><button class="btn pri" id="bsdone">Close</button>`;
+      el.querySelector("#bsdone").onclick = () => document.getElementById("modal")._close(); return;
+    }
+    const x = list[i], d = x.next[0], w = sheetFor(x.s, d);
+    el.innerHTML = `<div class="kicker">Send ${i + 1} of ${list.length}</div>
+      <div class="row" style="gap:12px;margin:10px 0;flex-wrap:nowrap">${avatar(x.s.name, 52)}<div><h2 style="margin:0">${esc(x.s.name)}</h2><div class="small mute">${esc(GROUP_NAME[x.s.group] || "")}</div></div></div>
+      <p style="margin:0 0 4px"><b>${esc(w.subject)}: ${esc(wsTitle(w))}</b>${extraChip(w)}</p>
+      <p class="small mute" style="margin:0 0 12px">${w.questions} questions · ${w.minutes} min · ${pv(w, "preview", true)}</p>
+      ${x.s.parentPhone ? "" : `<div class="warn">No parent number saved. WhatsApp will ask you to pick the contact.</div>`}
+      <a class="btn wa" style="width:100%" id="bsgo" target="_blank" rel="noopener" href="${esc(waTo(x.s.parentPhone, taskMsg(x.s, w)))}">📲 Send to ${esc(x.s.name)}'s parent</a>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn sec sm" id="bsskip">Not now →</button><span class="small mute">${list.length - i - 1} more after this</span></div>`;
+    el.querySelector("#bsgo").addEventListener("click", () => {
+      api("adminAssign", {username: x.s.username, date: d}).then(() => { n++; toast(`Sent to ${x.s.name} ✓`); }).catch(e => toast(`${x.s.name}: ${e.message}`, true));
+      setTimeout(() => { i++; draw(); }, 600);
+    });
+    el.querySelector("#bsskip").onclick = () => { i++; draw(); };
+  };
+  draw();
 }
 const remindMsg = (s, w) => `Dear Parent, a gentle reminder from Hinde Classes: ${s.name}'s home task (${w ? w.subject + ": " + wsTitle(w) : ""}) is not submitted yet. Please check hindeclasses.com/homework. Thank you! – Maitreya Hinde, 7358425108`;
 
-/* --- Today: everything that needs a tap, in one place --- */
+/* activity log lines */
+const staffName = u => (OV.staff && OV.staff[u]) || (OV.byUser[u] && OV.byUser[u].s.name) || u;
+function logLine(l) {
+  const x = OV.byUser[l.username]; const w = x && sheetFor(x.s, l.date);
+  const by = staffName(l.by), stu = x ? x.s.name : (l.username || ""), sh = `“${w ? wsTitle(w) : l.date}”`;
+  const det = l.detail ? ` · ${l.detail}` : "";
+  const t = {sent: `${by} sent ${sh} to ${stu}`, unsent: `${by} took back ${sh} from ${stu}`,
+    submitted: `${stu} submitted ${sh}${l.detail ? " (" + l.detail + ")" : ""}`,
+    checked: `${by} checked ${stu}'s ${sh}${det}`, redo: `${by} asked ${stu} to redo ${sh}${det}`, "not done": `${by} marked ${stu}'s ${sh} not done`,
+    pending: `${by} reset ${stu}'s ${sh}`, submitted_: "", undo: `${by} undid a change on ${stu}'s ${sh}`,
+    "queue-skip": `${by} skipped ${sh} for ${stu}`, "queue-hold": `${by} put ${sh} on hold for ${stu}`,
+    "queue-top": `${by} moved ${sh} to the top for ${stu}`, "queue-reset": `${by} put ${sh} back in ${stu}'s queue`}[l.action] || `${by}: ${l.action} ${sh}`;
+  return `<li><span class="small"><span class="mute">${esc(time(l.at))}</span> · ${esc(t)}</span></li>`;
+}
+const updateNote = () => OV.v3 ? "" : `<div class="warn">One backend update turns on <b>Skip / Hold / Move up</b> for each student and the <b>activity log</b>: paste the new Code.gs into Apps Script, then Deploy → Manage deployments → ✏️ → Version: New version → Deploy.</div>`;
+const whoCell = (x, sub) => `<span class="who2">${avatar(x.s.name)}<span><a class="nm2" href="#${slug(x.s.username)}">${esc(x.s.name)}</a> <span class="small mute">${esc(GROUP_SHORT[x.s.group]||"")}</span><br>${sub}</span></span>`;
+
+/* --- Today: a to-do list in order – check, send, follow up --- */
+let JUST = null;   // student just checked: shown first under "Send next"
 async function adminToday() {
   $("#app").innerHTML = `<p class="mute">Loading today's work…</p>`;
   try { await loadOverview(); }
   catch (e) {
-    if (e.message === "Unknown action") return showErr(new Error("Almost there: please paste the new Code.gs into your Apps Script, run setup once, then Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy."));
+    if (e.message === "Unknown action") return showErr(new Error("Almost there: please paste the new Code.gs into your Apps Script, then Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy."));
     return showErr(e);
   }
   const all = sortStudents(Object.values(OV.byUser));
-  const check = all.filter(x => x.state === "To check"), ready = all.filter(x => x.state === "Ready"),
-        working = all.filter(x => x.state === "Working" || x.state === "Redo"), late = working.filter(x => x.late);
+  const check = all.filter(x => x.state === "To check");
+  const ready = all.filter(x => x.state === "Ready");
+  if (JUST) ready.sort((a, b) => (b.s.username === JUST) - (a.s.username === JUST));
+  const late = all.filter(x => x.late).sort((a, b) => b.days - a.days);
+  const working = all.filter(x => (x.state === "Working" || x.state === "Redo") && !x.late);
+  const low = all.filter(x => x.low);
   const hr = Number(new Intl.DateTimeFormat("en-IN", {hour: "numeric", hour12: false, timeZone: "Asia/Kolkata"}).format(new Date()));
   const hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
   const first = String(session.user.name).split(" ")[0];
   const today = new Date().toLocaleDateString("en-IN", {weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata"});
+  const steps = [check.length && `<a href="#todo-check"><b>1</b> Check ${check.length} worksheet${check.length===1?"":"s"}</a>`,
+    ready.length && `<a href="#todo-send"><b>2</b> Send ${ready.length} new sheet${ready.length===1?"":"s"}</a>`,
+    late.length && `<a href="#todo-late"><b>3</b> Follow up ${late.length} overdue</a>`].filter(Boolean);
+  const kpi = (id, label, n, col, ic) => `<a class="kpi glass" href="#${id}"><span>${label}</span><b style="color:${n ? col : "var(--pend)"}">${n}</b><i>${ic}</i></a>`;
   $("#app").innerHTML = `<section class="hero glass">
-      <div><div class="kicker">${esc(today)}</div><h1>${hello}, ${esc(first)} 👋</h1>
-      <p class="mute" style="margin:0">${check.length || ready.length ? `You have <b>${check.length}</b> worksheet${check.length===1?"":"s"} to check and <b>${ready.length}</b> student${ready.length===1?"":"s"} ready for the next one.` : "All caught up. Nothing needs you right now. 🎉"}</p></div>
+      <div class="kicker">${esc(today)}</div><h1>${hello}, ${esc(first)} 👋</h1>
+      ${steps.length ? `<div class="steps">${steps.join("")}</div>` : `<p class="mute" style="margin:0">All caught up. Nothing needs you right now. 🎉</p>`}
     </section>
+    ${updateNote()}
     <div class="kpis">
-      <a class="kpi glass" href="#todo-check"><span>To check</span><b style="color:var(--sub)">${check.length}</b><i>📥</i></a>
-      <a class="kpi glass" href="#todo-send"><span>Ready to send</span><b style="color:#b8402c">${ready.length}</b><i>📲</i></a>
-      <a class="kpi glass" href="#students"><span>Working on it</span><b style="color:var(--pend)">${working.length}</b><i>✏️</i></a>
-      ${isAdmin() ? `<a class="kpi glass" href="#fees"><span>Fees due · ${esc(monthName(monthISO()).split(" ")[0])}</span><b id="kfee" style="color:var(--bad)">…</b><i>₹</i></a>` : ""}
+      ${kpi("todo-check", "📥 To check", check.length, "var(--sub)", "")}
+      ${kpi("todo-send", "📲 Ready to send", ready.length, "#b8402c", "")}
+      ${kpi("todo-late", "⏰ Overdue", late.length, "var(--bad)", "")}
+      ${kpi("todo-low", "⚠️ Queue running low", low.length, "var(--redo)", "")}
+      ${isAdmin() ? `<a class="kpi glass" href="#fees"><span>💰 Fees due · ${esc(monthName(monthISO()).split(" ")[0])}</span><b id="kfee" style="color:var(--bad)">…</b></a>` : ""}
     </div>
     <div class="bento">
-      <div class="glass tile s3" id="todo-check"><div class="th"><h2>📥 To check</h2><span class="chip s-Submitted">${check.length}</span></div>
+      <div class="glass tile s3" id="todo-check"><div class="th"><h2>📥 1 · Check</h2><span class="chip s-Submitted">${check.length}</span></div>
+        <p class="small mute" style="margin:0 0 4px">Students say these are done. Look at the work, then tap ✓ or ↺.</p>
         <ul class="list tasks">${check.map(x => { const w = sheetFor(x.s, x.cur.date); return `<li>
-          <span class="who2">${avatar(x.s.name)}<span><b>${esc(x.s.name)}</b> <span class="small mute">${esc(GROUP_SHORT[x.s.group]||"")}</span><br>
-          <span class="small">${esc(w ? wsTitle(w) : "")}</span><br><span class="small mute">${esc(x.cur.method||"Submitted")} · ${esc(ago(x.cur.submittedAt))}</span></span></span>
-          <span class="row"><button class="btn pri sm" data-ok="${esc(x.s.username)}">✓ Checked</button><button class="btn sec sm" data-redo="${esc(x.s.username)}">↺ Redo</button><a class="btn sec sm" href="#${slug(x.s.username)}">Open</a></span></li>`; }).join("") || `<li class="empty">Nothing to check. 👍</li>`}</ul></div>
-      <div class="glass tile s3" id="todo-send"><div class="th"><h2>📲 Send the next worksheet</h2><span class="chip s-Ready">${ready.length}</span></div>
-        <ul class="list tasks">${ready.map(x => { const w = sheetFor(x.s, x.next[0]); return `<li>
-          <span class="who2">${avatar(x.s.name)}<span><b>${esc(x.s.name)}</b> <span class="small mute">${esc(GROUP_SHORT[x.s.group]||"")}</span><br>
-          <span class="small">${esc(wsTitle(w))}</span><br><span class="small mute">${w.questions} questions · <a href="${esc(w.file)}.html" target="_blank" rel="noopener">preview</a></span></span></span>
-          <span class="row">${sendLink(x, x.next[0])}</span></li>`; }).join("") || `<li class="empty">No one is waiting for a worksheet.</li>`}</ul>
-        <p class="small mute" style="margin-bottom:0">📲 Send opens WhatsApp with the parent message and puts the worksheet on the student's portal.</p></div>
-      <div class="glass tile s4"><div class="th"><h2>⏰ Still working</h2><span class="chip s-Pending">${working.length}</span></div>
+          ${whoCell(x, `<span class="small">${esc(w ? wsTitle(w) : "")}</span><br><span class="small mute">${esc(x.cur.method || "Submitted")} · ${esc(ago(x.cur.submittedAt))}</span>`)}
+          <span class="row"><button class="btn pri sm" data-ok="${esc(x.s.username)}">✓ Checked</button><button class="btn sec sm" data-redo="${esc(x.s.username)}">↺ Redo</button>${w ? pv(w, "👁") : ""}</span></li>`; }).join("") || `<li class="empty">Nothing to check. 👍</li>`}</ul></div>
+      <div class="glass tile s3" id="todo-send"><div class="th"><h2>📲 2 · Send next</h2><span class="chip s-Ready">${ready.length}</span></div>
+        <p class="small mute" style="margin:0 0 4px">Their last sheet is done. 📲 opens WhatsApp with the parent message and puts the sheet on the portal.</p>
+        ${ready.length > 1 ? `<button class="btn wa" id="batch" style="width:100%;margin:6px 0">📲 Send all ${ready.length}, one by one</button>` : ""}
+        <ul class="list tasks">${ready.map(x => { const w = sheetFor(x.s, x.next[0]); return `<li class="${x.s.username === JUST ? "hl" : ""}">
+          ${whoCell(x, `<span class="small">${esc(wsTitle(w))}${extraChip(w)}</span><br><span class="small mute">${w.questions} questions${x.s.username === JUST ? " · just checked" : ""}${x.left < 3 ? ` · <b style="color:var(--redo)">${x.left} left in queue</b>` : ""}</span>`)}
+          <span class="row">${sendLink(x, x.next[0])}${pv(w, "👁")}</span></li>`; }).join("") || `<li class="empty">No one is waiting for a worksheet.</li>`}</ul></div>
+      <div class="glass tile s3" id="todo-late"><div class="th"><h2>⏰ 3 · Overdue</h2><span class="chip s-Notdone">${late.length}</span></div>
+        <p class="small mute" style="margin:0 0 4px">Sent more than 2 days ago and not handed in.</p>
+        <ul class="list tasks">${late.map(x => { const w = sheetFor(x.s, x.cur.date); return `<li>
+          ${whoCell(x, `<span class="small">${esc(w ? wsTitle(w) : "")} ${x.state === "Redo" ? chip("Redo") : ""}</span><br><span class="small" style="color:var(--bad)">sent ${x.days} days ago · ${x.lateDays} day${x.lateDays===1?"":"s"} late</span>`)}
+          <span class="row">${x.s.parentPhone ? `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waTo(x.s.parentPhone, remindMsg(x.s, w)))}">💬 Remind</a>` : ""}<button class="btn sec sm" data-inclass="${esc(x.s.username)}">✓ Done in class</button><button class="btn sec sm" data-nd="${esc(x.s.username)}">✗ Not done</button></span></li>`; }).join("") || `<li class="empty">Nobody is late. 👏</li>`}</ul></div>
+      <div class="glass tile s3"><div class="th"><h2>✏️ Working on it</h2><span class="chip s-Pending">${working.length}</span></div>
         <ul class="list tasks">${working.map(x => { const w = sheetFor(x.s, x.cur.date); return `<li>
-          <span class="who2">${avatar(x.s.name)}<span><b>${esc(x.s.name)}</b> ${x.state === "Redo" ? chip("Redo") : ""}<br>
-          <span class="small">${esc(w ? wsTitle(w) : "")}</span><br><span class="small ${x.late ? "" : "mute"}" ${x.late ? `style="color:var(--bad)"` : ""}>sent ${esc(ago(x.cur.sentAt))}${x.late ? " · overdue" : ""}</span></span></span>
-          <span class="row">${x.s.parentPhone ? `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waTo(x.s.parentPhone, remindMsg(x.s, w)))}">Remind parent</a>` : ""}<button class="btn sec sm" data-ok="${esc(x.s.username)}">✓ Done in class</button></span></li>`; }).join("") || `<li class="empty">No one has a worksheet open.</li>`}</ul></div>
-      <div class="glass tile s2"><div class="th"><h2>📝 Worksheet requests</h2></div>
-        ${OV.requests.length ? `<ul class="list">${OV.requests.map(q => `<li><span><b>${esc(GROUP_SHORT[q.group]||q.group||"Any class")}</b>: ${esc(q.topic)} <span class="small mute">× ${esc(q.count)}</span></span></li>`).join("")}</ul>` : `<p class="small mute">No open requests.</p>`}
-        <a class="btn sec sm" href="#worksheets">Request worksheets</a>
-        <p class="small mute" style="margin-bottom:0">New worksheets are added to every class queue each Sunday at 3:43 pm.</p></div>
+          ${whoCell(x, `<span class="small">${esc(w ? wsTitle(w) : "")} ${x.state === "Redo" ? chip("Redo") : ""}</span><br><span class="small mute">sent ${esc(ago(x.cur.sentAt))}</span>`)}
+          <span class="row"><button class="btn sec sm" data-inclass="${esc(x.s.username)}">✓ Done in class</button></span></li>`; }).join("") || `<li class="empty">No one has a worksheet open.</li>`}</ul></div>
+      <div class="glass tile s3" id="todo-low"><div class="th"><h2>⚠️ Queue running low</h2><span class="chip s-Redo">${low.length}</span></div>
+        <p class="small mute" style="margin:0 0 4px">Fewer than 2 sheets left. New sheets arrive every Sunday at 3:43 pm; ask now if you need them sooner.</p>
+        <ul class="list">${low.map(x => `<li>${whoCell(x, `<span class="small" style="color:var(--redo)">${x.left ? x.left + " sheet left" : "No sheets left"}</span>`)}
+          <a class="btn sec sm" href="#worksheets" data-askg="${esc(x.s.group)}">➕ Ask for more</a></li>`).join("") || `<li class="empty">Every queue has 2 or more sheets.</li>`}</ul>
+        ${OV.requests.length ? `<p class="small" style="margin:8px 0 0"><b>Open requests:</b> ${OV.requests.map(q => esc((GROUP_SHORT[q.group] || q.group || "Any") + " – " + q.topic + " × " + q.count)).join(" · ")}</p>` : ""}</div>
+      <div class="glass tile s3"><div class="th"><h2>🕘 Recent activity</h2></div>
+        ${OV.v3 ? `<ul class="list">${OV.log.slice(0, 10).map(logLine).join("") || `<li class="empty">Nothing yet.</li>`}</ul>` : `<p class="small mute">Turns on after the backend update (see the note above).</p>`}</div>
     </div>`;
   const by = u => OV.byUser[u];
+  const again = () => { OV = null; adminToday(); };
   document.querySelectorAll("[data-ok]").forEach(b => b.onclick = async () => {
     const x = by(b.dataset.ok); b.disabled = true;
-    try { await quickSet(x, x.cur, "Checked", x.state === "Working" || x.state === "Redo" ? {method: "In class"} : {}); toast(`${x.s.name}: checked ✓`); adminToday(); } catch (e) { toast(e.message, true); b.disabled = false; }
+    try { await doCheck(x, x.cur, "Checked"); JUST = x.s.username; again(); } catch (e) { toast(e.message, true); b.disabled = false; }
   });
-  document.querySelectorAll("[data-redo]").forEach(b => b.onclick = () => { location.hash = "#" + slug(b.dataset.redo); });
-  wireSend(adminToday);
-  document.querySelectorAll('a.kpi[href^="#todo-"]').forEach(k => k.onclick = e => { e.preventDefault(); const t = document.getElementById(k.hash.slice(1)); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); });
+  document.querySelectorAll("[data-inclass]").forEach(b => b.onclick = async () => {
+    const x = by(b.dataset.inclass); b.disabled = true;
+    try { await doCheck(x, x.cur, "Checked", {method: "In class"}); JUST = x.s.username; again(); } catch (e) { toast(e.message, true); b.disabled = false; }
+  });
+  document.querySelectorAll("[data-nd]").forEach(b => b.onclick = async () => {
+    const x = by(b.dataset.nd); b.disabled = true;
+    try { await doCheck(x, x.cur, "Not done"); again(); } catch (e) { toast(e.message, true); b.disabled = false; }
+  });
+  document.querySelectorAll("[data-redo]").forEach(b => b.onclick = () => { const x = by(b.dataset.redo); redoForm(x, x.cur, again); });
+  document.querySelectorAll("[data-askg]").forEach(a => a.onclick = () => { classKey = a.dataset.askg; store.set("hc_hw_class", classKey); store.set("hc_hw_ask", 1); });
+  const bt = document.getElementById("batch"); if (bt) bt.onclick = () => batchSend(ready);
+  wireSend(again);
+  document.querySelectorAll('a.kpi[href^="#todo-"], .steps a').forEach(k => k.onclick = e => { e.preventDefault(); const t = document.getElementById(k.hash.slice(1)); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); });
   if (isAdmin()) loadFees().then(f => { const el = $("#kfee"); if (!el) return; if (!f) { el.textContent = "–"; return; }
     const m = monthISO(); el.textContent = rupees(f.students.reduce((a, st) => a + feeState(st, m).due, 0)); });
 }
 
-/* --- Students: tiles with search and class filter --- */
+/* --- Students: tiles with search, class and status filters --- */
+let stateKey = store.get("hc_hw_state") || "all";
+const STATES = [["all", "All"], ["check", "📥 To check"], ["ready", "📲 Ready"], ["late", "⏰ Overdue"], ["low", "⚠️ Queue low"]];
+const stateOk = (x, k) => k === "all" || (k === "check" && x.state === "To check") || (k === "ready" && x.state === "Ready") || (k === "late" && x.late) || (k === "low" && x.low);
+const nextStep = x => x.state === "To check" ? ["📥 Next: check the worksheet", "var(--sub)"] : x.state === "Ready" ? ["📲 Next: send the next sheet", "#b8402c"]
+  : x.late ? [`⏰ Overdue by ${x.lateDays} day${x.lateDays === 1 ? "" : "s"}`, "var(--bad)"] : x.state === "Redo" ? ["↺ Redoing the sheet", "var(--redo)"]
+  : x.state === "Up to date" ? ["⚠️ Queue empty – ask for more", "var(--redo)"] : ["✏️ Working on it", "var(--mute)"];
 async function adminStudents() {
   $("#app").innerHTML = `<p class="mute">Loading students…</p>`;
   if (!OV) { try { await loadOverview(); } catch (e) { return showErr(e); } }
   const all = sortStudents(Object.values(OV.byUser));
   const groups = GROUP_ORDER.filter(g => all.some(x => x.s.group === g));
-  $("#app").innerHTML = `<div class="toolbar glass"><input id="q" type="search" placeholder="🔍  Search a student" autocomplete="off" style="max-width:280px">
-      <div class="chips"><button class="cbtn ${classKey==="all"?"on":""}" data-c="all">All</button>${groups.map(g => `<button class="cbtn ${classKey===g?"on":""}" data-c="${g}">${esc(GROUP_SHORT[g])}</button>`).join("")}</div></div>
+  if (classKey !== "all" && !groups.includes(classKey)) classKey = "all";
+  $("#app").innerHTML = `<div class="toolbar glass" style="display:grid;gap:10px"><input id="q" type="search" placeholder="🔍  Search a student" autocomplete="off">
+      <div class="chips">${STATES.map(([k, t]) => `<button class="cbtn ${stateKey===k?"on":""}" data-st="${k}">${t} <span class="cnt">${all.filter(x => stateOk(x, k)).length}</span></button>`).join("")}</div>
+      <div class="chips"><button class="cbtn ${classKey==="all"?"on":""}" data-c="all">All classes</button>${groups.map(g => `<button class="cbtn ${classKey===g?"on":""}" data-c="${g}">${esc(GROUP_SHORT[g])}</button>`).join("")}</div></div>
     <div class="tiles" id="tl"></div>`;
   const draw = () => {
     const q = $("#q").value.trim().toLowerCase();
-    const shown = all.filter(x => (classKey === "all" || x.s.group === classKey) && (!q || x.s.name.toLowerCase().includes(q)));
+    const shown = all.filter(x => (classKey === "all" || x.s.group === classKey) && stateOk(x, stateKey) && (!q || x.s.name.toLowerCase().includes(q)));
     $("#tl").innerHTML = shown.map(x => {
-      const ws = x.cur && sheetFor(x.s, x.cur.date);
-      const st = x.state === "To check" ? "Submitted" : x.state === "Working" ? "Pending" : x.state;
+      const ws = x.cur && sheetFor(x.s, x.cur.date); const [stp, col] = nextStep(x);
       return `<button class="glass stile" data-u="${esc(x.s.username)}">
         <div class="row" style="gap:10px;flex-wrap:nowrap">${avatar(x.s.name)}
-        <div style="min-width:0"><div class="nm">${esc(x.s.name)}</div><div class="small mute">${esc(GROUP_SHORT[x.s.group]||x.s.group)}${x.s.variant ? " · extra maths" : ""}</div></div></div>
-        <div>${chip(st)} ${x.late ? `<span class="chip s-Notdone">overdue</span>` : ""}</div>
+        <div style="min-width:0"><div class="nm">${esc(x.s.name)}</div><div class="small mute">${esc(GROUP_SHORT[x.s.group]||x.s.group)}${x.s.variant ? " · + Extra" : ""}${x.s.parentPhone ? "" : " · ⚠️ no parent no."}</div></div></div>
+        <div class="stepline" style="color:${col}">${stp}</div>
         <div class="small" style="min-height:2.6em">${ws ? `${esc(wsTitle(ws))}<br><span class="mute">sent ${esc(ago(x.cur.sentAt) || nice(x.cur.date))}</span>` : `<span class="mute">No worksheet sent yet</span>`}</div>
-        <div class="bar" title="${x.pct}% done"><i style="width:${x.pct}%"></i></div><div class="small mute">${x.done}/${x.items.length} done · ${x.next.length} in queue</div></button>`;
-    }).join("") || `<p class="mute">No students match.</p>`;
+        <div class="bar" title="${x.pct}% done"><i style="width:${x.pct}%"></i></div>
+        <div class="small mute">${x.done}/${x.items.length} done · <span style="${x.low ? "color:var(--redo);font-weight:700" : ""}">${x.left} left in queue</span></div></button>`;
+    }).join("") || `<p class="mute">No students match. <button class="lnk" id="clr" style="color:var(--teal2)">Show everyone</button></p>`;
     document.querySelectorAll(".stile").forEach(b => b.onclick = () => { location.hash = "#" + slug(b.dataset.u); });
+    const c = document.getElementById("clr"); if (c) c.onclick = () => { stateKey = "all"; classKey = "all"; $("#q").value = ""; store.set("hc_hw_state", "all"); store.set("hc_hw_class", "all"); adminStudents(); };
   };
   $("#q").oninput = draw;
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { classKey = b.dataset.c; store.set("hc_hw_class", classKey);
     document.querySelectorAll("[data-c]").forEach(c => c.classList.toggle("on", c === b)); draw(); });
+  document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { stateKey = b.dataset.st; store.set("hc_hw_state", stateKey);
+    document.querySelectorAll("[data-st]").forEach(c => c.classList.toggle("on", c === b)); draw(); });
   draw();
 }
 
-/* --- One student --- */
+/* --- One student: current sheet, what comes next (with skip / hold / move up), chapter map --- */
+let showAllQ = false;
 async function adminStudent(slugName) {
   if (!OV) { try { await loadOverview(); } catch (e) { return showErr(e); } }
   const x = Object.values(OV.byUser).find(v => slug(v.s.username) === slugName);
   if (!x) { location.hash = "#students"; return; }
   const s = x.s, cur = x.cur, ws = cur && sheetFor(s, cur.date);
   const curDone = !cur || DONE.includes(cur.status) || cur.status === "Not done";
-  $("#app").innerHTML = `<div class="row" style="margin-bottom:12px"><a class="pill" href="#students">← All students</a></div>
+  const [stp, col] = nextStep(x);
+  const v3 = OV.v3;
+  const qList = showAllQ ? x.nextAll : x.nextAll.slice(0, 5);
+  const qrow = (d, i) => { const w = sheetFor(s, d); const firstOne = i === 0;
+    return `<li><span class="n">${i + 1}</span><span style="flex:1 1 200px"><b>${esc(wsTitle(w))}</b>${extraChip(w)}${x.top.includes(d) ? ` <span class="chip s-Submitted">moved up</span>` : ""}<br>
+      <span class="small mute">${w.questions} questions · ${w.minutes} min${w.game ? " · 🎮 game" : ""}</span></span>
+      <span class="row">${sendLink(x, d, firstOne ? "📲 Send" : "Send now", firstOne && curDone ? "wa" : "sec", curDone ? (firstOne ? "" : "This is not the next sheet in order.") : `${s.name} hasn't finished the current sheet yet.`)}${pv(w, "👁")}
+      ${v3 ? `<button class="btn sec sm" data-more="${i}" aria-expanded="false" title="Skip, hold or make next">⋯</button>` : ""}</span>
+      ${v3 ? `<span class="qmore hide" id="qm${i}">${firstOne ? "" : `<button class="btn sec sm" data-q="top" data-d="${esc(d)}">⬆ Make it next</button>`}<button class="btn sec sm" data-q="skip" data-d="${esc(d)}" title="Not needed for this student (e.g. done in class)">⏭ Skip</button><button class="btn sec sm" data-q="hold" data-d="${esc(d)}" title="Keep it for later">⏸ Hold</button></span>` : ""}</li>`; };
+  const parked = x.skip.concat(x.hold).filter(d => sheetFor(s, d));
+  // chapter map: every sheet of the class in order, with its state for this student
+  const itemOf = d => x.items.find(i => i.date === d);
+  const chapters = []; const byCh = {};
+  groupDates(s.group).forEach(d => { const w = sheetFor(s, d); if (!w) return; const k = w.subject + ": " + w.chapter.split(" (")[0];
+    if (!byCh[k]) { byCh[k] = []; chapters.push(k); } byCh[k].push({d, w}); });
+  const dot = ({d, w}) => { const it = itemOf(d); let cls = "d-up", sym = String(w.ws || "○"), st = "Coming up";
+    if (it) { const m = {Checked: ["d-ok", "✓"], Submitted: ["d-sub", "S"], Redo: ["d-redo", "↺"], "Not done": ["d-bad", "✗"], Pending: ["d-cur", "➤"]}[it.status] || ["d-cur", "➤"]; [cls, sym] = m; st = it.status === "Pending" ? "Sent – working on it" : it.status; }
+    else if (x.skip.includes(d)) { cls = "d-off"; sym = "⏭"; st = "Skipped"; }
+    else if (x.hold.includes(d)) { cls = "d-off"; sym = "⏸"; st = "On hold"; }
+    return `<a class="dot ${cls}" href="${esc(w.file)}.html" data-preview="${esc(w.file)}.html" data-title="${esc(wsTitle(w))}" title="${esc(wsTitle(w) + " – " + st)}">${esc(sym)}</a>`; };
+  const myLog = OV.log.filter(l => l.username === s.username).slice(0, 8);
+  $("#app").innerHTML = `<div class="row" style="margin-bottom:12px"><a class="pill" href="#students">← All students</a><a class="pill" href="#home">🏠 Today</a></div>
   <div class="bento">
     <div class="glass tile s4">
       <div class="row" style="gap:12px;flex-wrap:nowrap">${avatar(s.name, 56)}
-      <div><h1 style="margin:0">${esc(s.name)}</h1><div class="small mute">${esc(GROUP_NAME[s.group]||s.group)} · ${esc(s.username)}${s.variant ? " · extra maths practice" : ""}</div></div></div>
-      <div class="facts"><div><b>${x.done}/${x.items.length}</b>done</div><div><b>${x.pct}%</b>completion</div><div><b>${x.next.length}</b>in queue</div></div>
+      <div><h1 style="margin:0">${esc(s.name)}</h1><div class="small mute">${esc(GROUP_NAME[s.group]||s.group)} · ${esc(s.username)}${s.variant ? " · gets the + Extra Maths section" : ""}</div></div></div>
+      <div class="stepline" style="color:${col};margin-top:10px">${stp}</div>
+      <div class="facts"><div><b>${x.done}/${x.items.length}</b>done</div><div><b>${x.pct}%</b>completion</div><div><b style="${x.low ? "color:var(--redo)" : ""}">${x.left}</b>left in queue</div></div>
       <div class="bar big"><i style="width:${x.pct}%"></i></div>
     </div>
     <div class="glass tile s2"><div class="kicker">Parent</div>
-      <div class="big" style="font-size:20px">${s.parentPhone ? "📞 " + esc(s.parentPhone) : "No number"}</div>
+      <div class="big" style="font-size:20px">${s.parentPhone ? "📞 " + esc(s.parentPhone) : "⚠️ No number"}</div>
+      ${s.parentPhone ? "" : `<p class="small mute" style="margin:0">Add it in ⚙️ Accounts → Edit, so 📲 Send goes straight to the parent.</p>`}
       <div class="row">${s.parentPhone ? `<a class="btn sec sm" target="_blank" rel="noopener" href="https://wa.me/${phone91(s.parentPhone)}">WhatsApp</a>` : ""}
-      ${cur && !curDone && s.parentPhone ? `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waTo(s.parentPhone, remindMsg(s, ws)))}">Remind</a>` : ""}</div>
+      ${cur && !curDone && s.parentPhone ? `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waTo(s.parentPhone, remindMsg(s, ws)))}">💬 Remind</a>` : ""}</div>
       <div id="feebox" class="small mute" style="margin-top:10px"></div></div>
     <div class="glass tile s3">
       <div class="kicker">Current worksheet</div>
-      ${ws ? `<h2 style="margin-top:6px">${esc(ws.subject)}: <a href="${esc(ws.file)}.html" target="_blank" rel="noopener">${esc(wsTitle(ws))}</a></h2>
+      ${ws ? `<h2 style="margin-top:6px">${esc(ws.subject)}: ${esc(wsTitle(ws))}${extraChip(ws)}</h2>
         <div class="row">${chip(cur.status)}<span class="small mute">Sent ${esc(time(cur.sentAt) || nice(cur.date))}${cur.submittedAt ? " · submitted " + esc(time(cur.submittedAt)) + (cur.method ? " (" + esc(cur.method) + ")" : "") : ""}</span></div>
         <div class="acts">${["Checked","Redo","Not done"].map(k => `<button class="mark ${cur.status===k?"on":""}" data-set="${k}">${k==="Checked"?"✓ Checked":k==="Redo"?"↺ Redo":"✗ Not done"}</button>`).join("")}</div>
         <div class="acts"><span>${[1,2,3,4,5].map(n => `<button class="starbtn ${Number(cur.stars)>=n?"lit":""}" data-star="${n}" aria-label="${n} stars">★</button>`).join("")}</span></div>
         <div class="acts"><input id="rem" placeholder="Remark for student and parent" value="${esc(cur.remark||"")}" maxlength="300" style="flex:1 1 200px;width:auto;min-height:40px"><button class="btn sec sm" id="saveRem">Save</button></div>
-        <div class="acts"><a class="btn sec sm" href="${esc(gameHref(ws))}" target="_blank" rel="noopener">🎮 ${ws.game ? "Chapter game" : "Game coming soon"}</a></div>`
-      : `<p class="mute">Nothing sent yet. Send the first worksheet from the queue.</p>`}
+        <div class="acts">${pv(ws)}<a class="btn sec sm" href="${esc(gameHref(ws))}" target="_blank" rel="noopener">🎮 ${ws.game ? "Chapter game" : "Game coming soon"}</a>
+        ${cur.status === "Pending" ? `<button class="btn sec sm" data-unsend="${esc(cur.date)}" title="Take back a worksheet sent by mistake">Take back</button>` : ""}</div>`
+      : `<p class="mute">Nothing sent yet. Send the first sheet from “Coming next”.</p>`}
     </div>
-    <div class="glass tile s3"><div class="kicker">Queue · next ${x.next.length || ""}</div>
-      ${x.next.length && !curDone ? `<div class="warn">${esc(s.name)} hasn't finished the current worksheet yet. Usually wait, or send anyway.</div>` : ""}
-      <ul class="list q5" style="margin-top:6px">${x.next.map((d, i) => { const w = sheetFor(s, d); return `<li><span class="n">${i+1}</span>
-        <span style="flex:1"><b>${esc(wsTitle(w))}</b><br><span class="small mute">${w.questions} questions · ${w.minutes} min · <a href="${esc(w.file)}.html" target="_blank" rel="noopener">preview</a> · <a href="${esc(gameHref(w))}" target="_blank" rel="noopener">game</a></span></span>
-        ${sendLink(x, d, i === 0 ? (curDone ? "📲 Send" : "Send anyway") : "Send", i === 0 && curDone ? "wa" : "sec")}</li>`; }).join("") || `<li class="mute">No new worksheets in the queue. New ones arrive every Sunday.</li>`}</ul></div>
-    <div class="glass tile s6"><h2>All sent worksheets</h2><ul class="list">${x.items.slice().reverse().map(it => { const w = sheetFor(s, it.date); return w ? `<li><span><b>${esc(wsTitle(w))}</b><br><span class="small mute">Sent ${esc(time(it.sentAt) || nice(it.date))}${it.remark ? " · " + esc(it.remark) : ""}</span></span>
+    <div class="glass tile s3"><div class="th"><h2>📚 Coming next</h2><span class="small mute">${x.left} left</span></div>
+      ${updateNote()}
+      <p class="small mute" style="margin:0 0 4px">In order. ${v3 ? "Tap ⋯ on a sheet to make it next, skip it (this student only) or hold it for later." : ""}</p>
+      <ul class="list q5">${qList.map(qrow).join("") || `<li class="mute">No new sheets in the queue. New ones arrive every Sunday, or <a href="#worksheets" data-askg="${esc(s.group)}">ask for more</a>.</li>`}</ul>
+      ${x.nextAll.length > 5 ? `<button class="btn sec sm" id="qall" style="margin-top:8px">${showAllQ ? "Show only the next 5" : `Show all ${x.nextAll.length}`}</button>` : ""}
+      ${parked.length ? `<h2 style="margin-top:16px;font-size:15px">Skipped and on hold</h2><ul class="list">${parked.map(d => { const w = sheetFor(s, d); return `<li class="faded"><span><b>${esc(wsTitle(w))}</b> <span class="chip s-Pending">${x.skip.includes(d) ? "Skipped" : "On hold"}</span></span>
+        <button class="btn sec sm" data-q="clear" data-was="${x.skip.includes(d) ? "skip" : "hold"}" data-d="${esc(d)}">↩ Put back</button></li>`; }).join("")}</ul>` : ""}
+    </div>
+    <div class="glass tile s6"><h2>🗺️ Chapter map</h2>
+      <div class="cmap">${chapters.map(k => `<div><b>${esc(k)}</b><span class="dots">${byCh[k].map(dot).join("")}</span></div>`).join("") || `<p class="mute">No sheets for this class yet.</p>`}</div>
+      <div class="legend"><span><span class="dot d-ok">✓</span> checked</span><span><span class="dot d-sub">S</span> submitted</span><span><span class="dot d-cur">➤</span> current</span><span><span class="dot d-redo">↺</span> redo</span><span><span class="dot d-bad">✗</span> not done</span><span><span class="dot d-up">1</span> coming up</span><span><span class="dot d-off">⏭</span> skipped / on hold</span><span>Tap a box to preview.</span></div></div>
+    <div class="glass tile s4"><h2>All sent worksheets</h2><ul class="list">${x.items.slice().reverse().map(it => { const w = sheetFor(s, it.date); return w ? `<li><span><b>${esc(wsTitle(w))}</b><br><span class="small mute">Sent ${esc(time(it.sentAt) || nice(it.date))}${it.remark ? " · " + esc(it.remark) : ""}</span></span>
       <span class="row">${chip(it.status)}${it.stars ? `<span class="stars" style="font-size:15px">${starsTxt(Number(it.stars))}</span>` : ""}
-      ${it !== cur && it.status === "Submitted" ? `<button class="btn sec sm" data-quick="${esc(it.date)}">✓ Checked</button>` : ""}
-      ${it.status === "Pending" ? `<button class="btn sec sm" data-unsend="${esc(it.date)}" title="Take back a worksheet sent by mistake">Undo send</button>` : ""}</span></li>` : ""; }).join("") || `<li class="mute">Nothing sent yet.</li>`}</ul></div>
+      ${it !== cur && it.status === "Submitted" ? `<button class="btn sec sm" data-quick="${esc(it.date)}">✓ Checked</button>` : ""}</span></li>` : ""; }).join("") || `<li class="mute">Nothing sent yet.</li>`}</ul></div>
+    <div class="glass tile s2"><h2>🕘 Activity</h2>${v3 ? `<ul class="list">${myLog.map(logLine).join("") || `<li class="mute small">Nothing yet.</li>`}</ul>` : `<p class="small mute">Turns on after the backend update.</p>`}</div>
   </div>`;
   const reload = () => { OV = null; adminStudent(slugName); };
   const set = async patch => {
-    const p = Object.assign({status: cur.status, remark: ($("#rem")||{}).value || "", stars: cur.stars || ""}, patch);
-    try { await api("adminSet", {username: s.username, date: cur.date, status: p.status, remark: p.remark, stars: p.stars}); toast("Saved ✓"); reload(); }
+    try { await doCheck(x, cur, patch.status || cur.status, Object.assign({remark: ($("#rem")||{}).value || ""}, patch)); reload(); }
     catch (e) { toast(e.message, true); }
   };
-  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => set({status: b.dataset.set}));
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => b.dataset.set === "Redo" ? redoForm(x, cur, reload) : set({status: b.dataset.set}));
   document.querySelectorAll("[data-star]").forEach(b => b.onclick = () => set({stars: Number(b.dataset.star), status: cur.status === "Pending" || cur.status === "Submitted" ? "Checked" : cur.status}));
   const sr = $("#saveRem"); if (sr) sr.onclick = () => set({});
   document.querySelectorAll("[data-quick]").forEach(b => b.onclick = async () => {
     const it = x.items.find(i => i.date === b.dataset.quick);
-    try { await quickSet(x, it, "Checked"); reload(); } catch (e) { toast(e.message, true); }
+    try { await doCheck(x, it, "Checked"); reload(); } catch (e) { toast(e.message, true); }
   });
   document.querySelectorAll("[data-unsend]").forEach(b => b.onclick = async () => {
-    try { await api("adminUnassign", {username: s.username, date: b.dataset.unsend}); toast("Taken back"); reload(); } catch (e) { toast(e.message, true); }
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to take back"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Take back"; }, 4000); return; }
+    try { await api("adminUnassign", {username: s.username, date: b.dataset.unsend}); toast("Taken back from the portal"); reload(); } catch (e) { toast(e.message, true); }
   });
-  wireSend(() => adminStudent(slugName));
+  document.querySelectorAll("[data-q]").forEach(b => b.onclick = async () => {
+    const mode = b.dataset.q, d = b.dataset.d, w = sheetFor(s, d); b.disabled = true;
+    try {
+      await api("adminQueueSet", {username: s.username, date: d, mode});
+      const msg = {skip: "Skipped", hold: "On hold", top: "Moved to next", clear: "Back in the queue"}[mode];
+      undoBar(`${msg}: ${w ? wsTitle(w) : d} (${s.name})`, () => api("adminQueueSet", {username: s.username, date: d, mode: mode === "clear" ? b.dataset.was : "clear"}));
+      reload();
+    } catch (e) { toast(e.message, true); b.disabled = false; }
+  });
+  document.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { const m = document.getElementById("qm" + b.dataset.more); const open = !m.classList.toggle("hide"); b.setAttribute("aria-expanded", String(open)); });
+  const qa = document.getElementById("qall"); if (qa) qa.onclick = () => { showAllQ = !showAllQ; adminStudent(slugName); };
+  document.querySelectorAll("[data-askg]").forEach(a => a.onclick = () => { classKey = a.dataset.askg; store.set("hc_hw_class", classKey); store.set("hc_hw_ask", 1); });
+  wireSend(reload);
   if (isAdmin()) loadFees().then(f => { const el = $("#feebox"); if (!el || !f) return; const st = f.students.find(v => v.username === s.username); if (!st) return;
     const fs = feeState(st, monthISO());
     el.innerHTML = `<div class="kicker" style="margin-bottom:4px">Fees · ${esc(monthName(monthISO()))}</div><span class="chip s-${fs.cls}">${esc(fs.label)}</span>
       ${fs.due ? ` <b style="color:var(--ink)">${rupees(fs.due)}</b> due` : ""} · <a href="#fees">Fees</a>`; });
 }
 
-/* --- Worksheets: the queue of each class, games, and requests for new sheets --- */
+/* --- Worksheets: each class's sheets by chapter, who has each one, and requests for more --- */
 async function adminWorksheets() {
   $("#app").innerHTML = `<p class="mute">Loading…</p>`;
   if (!OV) { try { await loadOverview(); } catch (e) { return showErr(e); } }
@@ -637,51 +871,56 @@ async function adminWorksheets() {
   const studs = Object.values(OV.byUser);
   const draw = () => {
     const list = (manifest.groups[g] || []).slice().sort((a,b) => a.seq - b.seq);
-    const inClass = studs.filter(x => x.s.group === g);
+    const inClass = sortStudents(studs.filter(x => x.s.group === g));
+    let last = "";
     $("#wl").innerHTML = list.map(w => {
-      const got = inClass.filter(x => x.items.some(i => i.date === w.id)).length;
-      return `<li><span class="n">${w.seq}</span><span style="flex:1"><b>${esc(wsTitle(w))}</b><br>
-        <span class="small mute">${esc(w.subject)} · ${w.questions} questions · ${w.minutes} min · sent to ${got}/${inClass.length}</span></span>
-        <span class="row"><a class="btn sec sm" href="${esc(w.file)}.html" target="_blank" rel="noopener">Preview</a>
+      const ch = w.subject + ": " + w.chapter.split(" (")[0];
+      const head = ch !== last ? `<li class="chh">${esc(ch)}</li>` : ""; last = ch;
+      const has = inClass.filter(x => x.items.some(i => i.date === w.id));
+      const parkedFor = inClass.filter(x => x.skip.includes(w.id) || x.hold.includes(w.id));
+      return head + `<li><span class="n">${w.seq}</span><span style="flex:1 1 220px"><b>${esc(wsTitle(w))}</b>${w.variants ? ` <span class="chip s-Redo" title="Students with Extra practice get a longer version automatically">+ Extra version</span>` : ""}<br>
+        <span class="small mute">${w.questions} questions · ${w.minutes} min · sent to ${has.length}/${inClass.length}</span><br>
+        <span>${inClass.map(x => `<span class="nmchip ${has.includes(x) ? "on" : ""}" title="${has.includes(x) ? "Sent" : parkedFor.includes(x) ? "Skipped / on hold" : "Not sent yet"}">${has.includes(x) ? "✓ " : parkedFor.includes(x) ? "⏸ " : ""}${esc(x.s.name)}</span>`).join("")}</span></span>
+        <span class="row">${pv(w, "👁 Preview")}
         <a class="btn sm ${w.game ? "coral" : "sec"}" href="${esc(gameHref(w))}" target="_blank" rel="noopener">🎮 ${w.game ? "Game" : "Soon"}</a></span></li>`; }).join("") || `<li class="mute">No worksheets yet.</li>`;
     $("#rg").value = g;
   };
   $("#app").innerHTML = `<div class="bento">
-    <div class="glass tile s4"><div class="th"><h2>📚 Worksheet queue</h2></div>
+    <div class="glass tile s4"><div class="th"><h2>📚 Worksheets by class</h2></div>
+      <p class="small mute" style="margin:0 0 8px">Every sheet in order, grouped by chapter. Green names already have it. To send, skip or hold a sheet for one student, open that student.</p>
       <div class="chips" style="margin-bottom:8px">${groups.map(k => `<button class="cbtn ${k===g?"on":""}" data-g="${k}">${esc(GROUP_SHORT[k])}</button>`).join("")}</div>
       <ul class="list q5" id="wl"></ul></div>
-    <div class="glass tile s2"><div class="th"><h2>➕ Need more worksheets?</h2></div>
+    <div class="glass tile s2" id="askbox"><div class="th"><h2>➕ Need more worksheets?</h2></div>
       <p class="small mute" style="margin-top:0">Every Sunday at 3:43 pm, 5 new worksheets are added to each class. Ask here for a particular chapter or extra practice.</p>
       <form id="rf" style="display:grid;gap:10px">
-        <div><label for="rg">Class</label><select id="rg">${GROUP_ORDER.map(k => `<option value="${k}">${esc(GROUP_NAME[k])}</option>`).join("")}</select></div>
+        <div><label for="rg">Class</label><select id="rg">${GROUP_ORDER.filter(k => k !== "CRASH10").map(k => `<option value="${k}">${esc(GROUP_NAME[k])}</option>`).join("")}</select></div>
         <div><label for="rt">Chapter or topic</label><input id="rt" required placeholder="e.g. Integers – more word problems"></div>
         <div><label for="rc">How many worksheets</label><select id="rc">${[1,2,3,4,5].map(n => `<option>${n}</option>`).join("")}</select></div>
-        <div><label for="rn">Note (optional)</label><input id="rn" placeholder="e.g. Advait is weak in division"></div>
+        <div><label for="rn">Note (optional)</label><input id="rn" placeholder="e.g. more practice on division"></div>
         <button class="btn pri">Save request</button><p class="err" id="re"></p></form>
       <div id="rout"></div>
       <h2 style="margin-top:14px">Open requests</h2>
-      <ul class="list" id="rl">${OV.requests.map(q => `<li><span><b>${esc(GROUP_SHORT[q.group]||q.group)}</b>: ${esc(q.topic)} × ${esc(q.count)}${q.note ? `<br><span class="small mute">${esc(q.note)}</span>` : ""}</span>
-        <button class="btn sec sm" data-done="${esc(q.row)}">Done ✓</button></li>`).join("") || `<li class="mute small">None.</li>`}</ul></div>
+      <ul class="list" id="rl"></ul></div>
   </div>`;
+  const drawReq = () => { $("#rl").innerHTML = OV.requests.map(q => `<li><span><b>${esc(GROUP_SHORT[q.group]||q.group)}</b>: ${esc(q.topic)} × ${esc(q.count)}${q.note ? `<br><span class="small mute">${esc(q.note)}</span>` : ""}</span>
+    <button class="btn sec sm" data-done="${esc(q.row)}">Done ✓</button></li>`).join("") || `<li class="mute small">None.</li>`;
+    document.querySelectorAll("[data-done]").forEach(b => b.onclick = async () => {
+      try { await api("adminRequestDone", {row: b.dataset.done}); OV.requests = OV.requests.filter(q => String(q.row) !== b.dataset.done); drawReq(); } catch (err) { toast(err.message, true); } }); };
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; classKey = g; store.set("hc_hw_class", g);
     document.querySelectorAll("[data-g]").forEach(c => c.classList.toggle("on", c === b)); draw(); });
-  draw();
+  draw(); drawReq();
+  if (store.get("hc_hw_ask")) { store.del("hc_hw_ask"); const b = $("#askbox"); b.scrollIntoView({behavior: "smooth"}); setTimeout(() => $("#rt").focus(), 400); }
   $("#rf").onsubmit = async e => {
     e.preventDefault();
     const req = {group: $("#rg").value, topic: $("#rt").value, count: Number($("#rc").value), note: $("#rn").value};
     try {
       await api("adminRequest", req);
       const text = `Hinde Classes worksheet request: ${GROUP_NAME[req.group]} – ${req.topic} – ${req.count} worksheet(s).${req.note ? " Note: " + req.note : ""} Please add them to the portal queue.`;
-      $("#rout").innerHTML = `<div class="pwbox small">Saved ✓. To get them sooner than Sunday, paste this into your Claude chat in the Hinde Classes project:<p style="margin:8px 0"><b>${esc(text)}</b></p><button class="btn sec sm" id="rcopy">Copy</button></div>`;
+      $("#rout").innerHTML = `<div class="pwbox small">Saved ✓. The Sunday run will make them. To get them sooner, paste this into your Claude chat in the Hinde Classes project:<p style="margin:8px 0"><b>${esc(text)}</b></p><button class="btn sec sm" id="rcopy">Copy</button></div>`;
       $("#rcopy").onclick = async () => { try { await navigator.clipboard.writeText(text); $("#rcopy").textContent = "Copied ✓"; } catch (err) {} };
-      e.target.reset(); $("#rg").value = req.group; OV = null; await loadOverview();
-      $("#rl").innerHTML = OV.requests.map(q => `<li><span><b>${esc(GROUP_SHORT[q.group]||q.group)}</b>: ${esc(q.topic)} × ${esc(q.count)}</span><button class="btn sec sm" data-done="${esc(q.row)}">Done ✓</button></li>`).join("");
-      wireDone();
+      e.target.reset(); $("#rg").value = req.group; OV = null; await loadOverview(); drawReq();
     } catch (err) { $("#re").textContent = err.message; }
   };
-  const wireDone = () => document.querySelectorAll("[data-done]").forEach(b => b.onclick = async () => {
-    try { await api("adminRequestDone", {row: b.dataset.done}); b.closest("li").remove(); OV = null; } catch (err) { toast(err.message, true); } });
-  wireDone();
 }
 
 /* --- Fees (admin only) --- */
@@ -881,22 +1120,29 @@ function mock2(b) {
     const S = [["demo.student","Demo Student","7GB","x"],["aman.demo","Aman","7GB",""],["riya.demo","Riya","8GB",""],["kabir.demo","Kabir","9GB",""],["tara.demo","Tara","10ADV",""],["neel.demo","Neel","6GB",""]];
     mockDB = {users: [{username:"demo.admin",name:"Demo Teacher",role:"admin",group:"",variant:"",pw:"admin123",active:true,teacherGroups:"*",parentPhone:""}]
       .concat(S.map(([u,n,g,v]) => ({username:u,name:n,role:"student",group:g,variant:v,pw:"demo123",active:true,parentPhone:"9800000000"}))),
-      status: [], assign: [], sessions: {}, pays: [], reqs: []};
+      status: [], assign: [], sessions: {}, pays: [], reqs: [], queue: [], log: []};
     const FEE = {"demo.student":[2500,"monthly"],"aman.demo":[2700,"monthly"],"riya.demo":[2000,"monthly"],"kabir.demo":[0,"paid"],"tara.demo":[500,"monthly"],"neel.demo":[1500,"monthly"]};
     mockDB.users.forEach(u => { const f = FEE[u.username]; if (f) { u.fee = f[0]; u.feePlan = f[1]; } });
     mockDB.pays.push({month: monthISO(), username: "aman.demo", amount: 2700, paidOn: new Date().toISOString(), mode: "UPI", note: "", row: 2});
     const first = groupDates("7GB")[0];
     if (first) {
       const t = new Date(Date.now() - 20 * 36e5).toISOString();
-      ["demo.student","aman.demo","riya.demo","kabir.demo","tara.demo"].forEach(u => mockDB.assign.push({date: first, username: u, sentAt: t, sentBy: "demo.admin"}));
-      mockDB.status.push({date: first, username: "riya.demo", status: "Submitted", method: "In class", submittedAt: new Date().toISOString(), remark: "", stars: ""},
-        {date: first, username: "kabir.demo", status: "Checked", method: "Photos on WhatsApp", submittedAt: new Date().toISOString(), remark: "Neat work, show units.", stars: 4});
+      const old = new Date(Date.now() - 4 * 864e5).toISOString();
+      ["demo.student","aman.demo","riya.demo","kabir.demo","tara.demo"].forEach(u => { const g = mockDB.users.find(x => x.username === u).group; const d0 = groupDates(g)[0];
+        if (d0) mockDB.assign.push({date: d0, username: u, sentAt: u === "aman.demo" ? old : t, sentBy: "demo.admin"}); });
+      const r9 = groupDates("8GB")[0], k9 = groupDates("9GB")[0];
+      mockDB.status.push({date: r9, username: "riya.demo", status: "Submitted", method: "In class", submittedAt: new Date().toISOString(), remark: "", stars: ""},
+        {date: k9, username: "kabir.demo", status: "Checked", method: "Photos on WhatsApp", submittedAt: new Date().toISOString(), remark: "Neat work, show units.", stars: 4});
+      mockDB.users.find(x => x.username === "neel.demo").parentPhone = "";
+      groupDates("10ADV").slice(2).forEach(d => mockDB.queue.push({username: "tara.demo", date: d, mode: "hold", at: t, by: "demo.admin"}));
+      mockDB.log.push({at: t, by: "demo.admin", action: "sent", username: "aman.demo", date: first, detail: ""});
     }
   }
   const D = mockDB, me = D.sessions[b.token] && D.users.find(u => u.username === D.sessions[b.token]);
   const pub = u => ({username:u.username,name:u.name,role:u.role,group:u.group,variant:u.variant});
   const need = staff => { if (!me) return {ok:false,error:"SESSION_EXPIRED"}; if (staff && me.role === "student") return {ok:false,error:"Teacher login needed."}; };
   const studs = () => D.users.filter(u => u.role === "student");
+  const L = (action, username, date, detail) => D.log.unshift({at: new Date().toISOString(), by: me ? me.username : "", action, username, date, detail: detail || ""});
   switch (b.action) {
     case "login": { const u = D.users.find(x => x.username === String(b.username).trim().toLowerCase() && x.pw === b.password);
       if (!u) return {ok:false,error:"Wrong username or password."}; const t = "t"+Math.random(); D.sessions[t] = u.username; return {ok:true,token:t,user:pub(u)}; }
@@ -907,18 +1153,21 @@ function mock2(b) {
       if (!D.assign.some(a => a.username === me.username && a.date === b.date)) return {ok:false,error:"This worksheet has not been sent to you yet."};
       const cur = D.status.find(r => r.date === b.date && r.username === me.username);
       const rec = {date:b.date,username:me.username,status:"Submitted",method:b.method==="whatsapp"?"Photos on WhatsApp":"In class",submittedAt:new Date().toISOString()};
-      if (cur) Object.assign(cur, rec); else D.status.push(rec); return {ok:true}; }
-    case "adminOverview": return need(true) || {ok:true, students: studs().map(u => Object.assign(pub(u),{parentPhone:u.parentPhone})), assignments: D.assign, status: D.status, requests: (D.reqs||[]).filter(q => !q.done)};
+      if (cur) Object.assign(cur, rec); else D.status.push(rec); L("submitted", me.username, b.date, rec.method); return {ok:true}; }
+    case "adminOverview": return need(true) || {ok:true, v:3, students: studs().map(u => Object.assign(pub(u),{parentPhone:u.parentPhone})), assignments: D.assign, status: D.status, requests: (D.reqs||[]).filter(q => !q.done),
+      queue: D.queue, log: D.log.slice(0, 60), staff: {"demo.admin": "Demo Teacher"}};
+    case "adminQueueSet": { const e = need(true); if (e) return e; D.queue = D.queue.filter(q => !(q.username === b.username && q.date === b.date));
+      if (b.mode !== "clear") D.queue.push({username: b.username, date: b.date, mode: b.mode, at: new Date().toISOString(), by: me.username}); L(b.mode === "clear" ? "queue-reset" : "queue-" + b.mode, b.username, b.date); return {ok:true}; }
     case "adminFees": return need(true) || {ok:true, students: studs().map(u => Object.assign(pub(u),{parentPhone:u.parentPhone, fee:u.fee||0, feePlan:u.feePlan||"monthly"})), payments: D.pays||[]};
     case "adminFeePay": { const e = need(true); if (e) return e; D.pays = D.pays||[]; D.pays.push({month:b.month,username:b.username,amount:Number(b.amount),paidOn:new Date().toISOString(),mode:b.mode,note:b.note,row:Date.now()}); return {ok:true}; }
     case "adminFeeUndo": { const e = need(true); if (e) return e; D.pays = D.pays.filter(p => String(p.row) !== String(b.row)); return {ok:true}; }
     case "adminFeePlan": { const e = need(true); if (e) return e; const u = D.users.find(x => x.username === b.username); u.fee = b.fee; u.feePlan = b.feePlan; return {ok:true}; }
     case "adminRequest": { const e = need(true); if (e) return e; D.reqs = D.reqs||[]; D.reqs.push({group:b.group,topic:b.topic,count:b.count,note:b.note,row:Date.now(),created:new Date().toISOString()}); return {ok:true}; }
     case "adminRequestDone": { const e = need(true); if (e) return e; const q = (D.reqs||[]).find(x => String(x.row) === String(b.row)); if (q) q.done = true; return {ok:true}; }
-    case "adminAssign": { const e = need(true); if (e) return e; if (!D.assign.some(a => a.username === b.username && a.date === b.date)) D.assign.push({date:b.date,username:b.username,sentAt:new Date().toISOString(),sentBy:me.username}); return {ok:true}; }
-    case "adminUnassign": { const e = need(true); if (e) return e; D.assign = D.assign.filter(a => !(a.username === b.username && a.date === b.date)); return {ok:true}; }
+    case "adminAssign": { const e = need(true); if (e) return e; if (!D.assign.some(a => a.username === b.username && a.date === b.date)) { D.assign.push({date:b.date,username:b.username,sentAt:new Date().toISOString(),sentBy:me.username}); L("sent", b.username, b.date); } return {ok:true}; }
+    case "adminUnassign": { const e = need(true); if (e) return e; D.assign = D.assign.filter(a => !(a.username === b.username && a.date === b.date)); L("unsent", b.username, b.date); return {ok:true}; }
     case "adminSet": { const e = need(true); if (e) return e; let cur = D.status.find(r => r.date===b.date && r.username===b.username);
-      if (!cur) { cur = {date:b.date,username:b.username}; D.status.push(cur); } Object.assign(cur,{status:b.status,remark:b.remark,stars:b.stars}); return {ok:true}; }
+      if (!cur) { cur = {date:b.date,username:b.username}; D.status.push(cur); } Object.assign(cur,{status:b.status,remark:b.remark,stars:b.stars}); if (b.method) cur.method = b.method; L(b.undo ? "undo" : String(b.status).toLowerCase(), b.username, b.date, [b.stars ? b.stars + "★" : "", b.remark].filter(String).join(" · ")); return {ok:true}; }
     case "adminUsers": return need(true) || {ok:true, users: D.users.map(u => Object.assign(pub(u),{parentPhone:u.parentPhone,active:u.active,teacherGroups:u.teacherGroups}))};
     case "adminSaveUser": { const e = need(true); if (e) return e; const u = b.user, cur = D.users.find(x => x.username === u.username);
       if (cur) { Object.assign(cur, u); return {ok:true}; } D.users.push(Object.assign({pw:"newpw123"}, u)); return {ok:true,password:"newpw123"}; }
