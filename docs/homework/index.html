@@ -185,6 +185,11 @@ li.hl{background:rgba(255,107,84,.09);border-radius:12px;padding-left:8px!import
 .d-cur{background:var(--teal);color:#fff}.d-up{background:rgba(255,255,255,.85);border:1px dashed rgba(11,79,74,.35);color:var(--mute)}.d-off{background:#ececec;color:#8a9694}
 .legend{font-size:12.5px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;align-items:center}
 li.faded{opacity:.75}
+.pick li{padding:0!important}
+.pickrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 6px;color:inherit;text-decoration:none;border-radius:12px}
+.pickrow:hover{background:rgba(11,79,74,.06)}
+.pick li>.who2{padding:10px 6px}
+.pick li:has(>.who2){display:flex;justify-content:space-between;align-items:center;opacity:.75}
 .qmore{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:8px;border-radius:12px;background:rgba(11,79,74,.06)}
 .chh{font:700 14px Poppins,sans-serif;color:var(--teal);padding-top:18px!important;border-top:0!important}
 .nmchip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pendbg);color:var(--pend);margin:4px 3px 0 0}.nmchip.on{background:var(--okbg);color:var(--ok)}
@@ -862,6 +867,48 @@ async function adminStudent(slugName) {
       ${fs.due ? ` <b style="color:var(--ink)">${rupees(fs.due)}</b> due` : ""} · <a href="#fees">Fees</a>`; });
 }
 
+/* Send any worksheet to chosen students (from the Worksheets tab) */
+function sendToPicker(g, id, after) {
+  const w0 = (manifest.groups[g] || []).find(e => e.id === id); if (!w0) return;
+  const kids = sortStudents(Object.values(OV.byUser).filter(x => x.s.group === g));
+  let changed = false;
+  const box = modal(`<h2 style="padding-right:46px;margin-bottom:2px">📤 Send to a student</h2>
+    <p class="small" style="margin:0 0 4px"><b>${esc(w0.subject)}: ${esc(wsTitle(w0))}</b></p>
+    <p class="small mute" style="margin:0 0 10px">${esc(GROUP_NAME[g] || g)} · tap a name to send. WhatsApp opens with the parent message and the sheet appears on the student's portal.</p>
+    <ul class="list pick" id="pk"></ul>`, () => { if (changed) { OV = null; after(); } });
+  const draw = () => {
+    box.querySelector("#pk").innerHTML = kids.map(x => {
+      const w = sheetFor(x.s, id); const has = x.items.find(i => i.date === id);
+      const cw = x.cur && sheetFor(x.s, x.cur.date);
+      const busy = x.cur && !DONE.includes(x.cur.status) && x.cur.status !== "Not done" && x.cur.date !== id;
+      const pos = x.nextAll.indexOf(id);
+      const note = has ? `Already sent ${esc(ago(has.sentAt) || "")} · ${esc(has.status)}`
+        : [busy ? `⚠️ still working on ${esc(cw ? wsTitle(cw) : "a sheet")}` : "✓ free for a new sheet",
+           pos === 0 ? "next in their queue" : pos > 0 ? `#${pos + 1} in their queue` : x.skip.includes(id) ? "skipped for them" : x.hold.includes(id) ? "on hold for them" : "",
+           w && w._extra ? "gets the + Extra version" : "", x.s.parentPhone ? "" : "⚠️ no parent number"].filter(Boolean).join(" · ");
+      return `<li>${has
+        ? `<span class="who2">${avatar(x.s.name)}<span><b>${esc(x.s.name)}</b><br><span class="small mute">${note}</span></span></span><span class="chip s-Checked">✓ Sent</span>`
+        : `<a class="pickrow" data-pu="${esc(x.s.username)}" ${busy ? `data-warn="${esc(x.s.name)} hasn't finished the current sheet. Tap again to send anyway."` : ""} target="_blank" rel="noopener"
+            href="${esc(waTo(x.s.parentPhone, taskMsg(x.s, w)))}"><span class="who2">${avatar(x.s.name)}<span><b>${esc(x.s.name)}</b><br><span class="small mute">${note}</span></span></span><span class="btn wa sm">📲 Send</span></a>`}</li>`;
+    }).join("") || `<li class="mute">No students in this class.</li>`;
+    box.querySelectorAll("[data-pu]").forEach(a => a.addEventListener("click", e => {
+      if (a.dataset.warn && !a.dataset.sure) {
+        e.preventDefault(); a.dataset.sure = 1; a.querySelector(".btn").textContent = "Tap again"; toast(a.dataset.warn);
+        setTimeout(() => { if (a.isConnected) { delete a.dataset.sure; a.querySelector(".btn").textContent = "📲 Send"; } }, 4000); return;
+      }
+      const x = OV.byUser[a.dataset.pu];
+      api("adminAssign", {username: x.s.username, date: id}).then(() => {
+        changed = true;
+        x.items.push({date: id, status: "Pending", sentAt: new Date().toISOString()});
+        x.cur = x.items[x.items.length - 1]; x.nextAll = x.nextAll.filter(d => d !== id);
+        undoBar(`Sent “${wsTitle(w0)}” to ${x.s.name} ✓`, () => api("adminUnassign", {username: x.s.username, date: id}));
+        draw();
+      }).catch(err => toast(`${x.s.name}: ${err.message}`, true));
+    }));
+  };
+  draw();
+}
+
 /* --- Worksheets: each class's sheets by chapter, who has each one, and requests for more --- */
 async function adminWorksheets() {
   $("#app").innerHTML = `<p class="mute">Loading…</p>`;
@@ -881,13 +928,14 @@ async function adminWorksheets() {
       return head + `<li><span class="n">${w.seq}</span><span style="flex:1 1 220px"><b>${esc(wsTitle(w))}</b>${w.variants ? ` <span class="chip s-Redo" title="Students with Extra practice get a longer version automatically">+ Extra version</span>` : ""}<br>
         <span class="small mute">${w.questions} questions · ${w.minutes} min · sent to ${has.length}/${inClass.length}</span><br>
         <span>${inClass.map(x => `<span class="nmchip ${has.includes(x) ? "on" : ""}" title="${has.includes(x) ? "Sent" : parkedFor.includes(x) ? "Skipped / on hold" : "Not sent yet"}">${has.includes(x) ? "✓ " : parkedFor.includes(x) ? "⏸ " : ""}${esc(x.s.name)}</span>`).join("")}</span></span>
-        <span class="row">${pv(w, "👁 Preview")}
+        <span class="row"><button class="btn pri sm" data-sendto="${esc(w.id)}">📤 Send to student</button>${pv(w, "👁 Preview")}
         <a class="btn sm ${w.game ? "coral" : "sec"}" href="${esc(gameHref(w))}" target="_blank" rel="noopener">🎮 ${w.game ? "Game" : "Soon"}</a></span></li>`; }).join("") || `<li class="mute">No worksheets yet.</li>`;
     $("#rg").value = g;
+    document.querySelectorAll("[data-sendto]").forEach(b => b.onclick = () => sendToPicker(g, b.dataset.sendto, draw));
   };
   $("#app").innerHTML = `<div class="bento">
     <div class="glass tile s4"><div class="th"><h2>📚 Worksheets by class</h2></div>
-      <p class="small mute" style="margin:0 0 8px">Every sheet in order, grouped by chapter. Green names already have it. To send, skip or hold a sheet for one student, open that student.</p>
+      <p class="small mute" style="margin:0 0 8px">Every sheet in order, grouped by chapter. Green names already have it. Tap <b>📤 Send to student</b> to send any sheet, even out of order.</p>
       <div class="chips" style="margin-bottom:8px">${groups.map(k => `<button class="cbtn ${k===g?"on":""}" data-g="${k}">${esc(GROUP_SHORT[k])}</button>`).join("")}</div>
       <ul class="list q5" id="wl"></ul></div>
     <div class="glass tile s2" id="askbox"><div class="th"><h2>➕ Need more worksheets?</h2></div>
