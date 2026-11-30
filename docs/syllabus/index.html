@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Goa Board Syllabus 2026-27 · Std 6 to 12 · Hinde Classes</title>
-<meta name="description" content="Goa Board (GBSHSE) and SCERT Goa syllabus 2026-27 for Std 6 to 12: chapters, marks, deleted topics, exam pattern and official sources. By Hinde Classes, Bicholim.">
+<title>Goa Board Syllabus 2026-27 · Std 5 to 12 · Hinde Classes</title>
+<meta name="description" content="Goa Board (GBSHSE) and SCERT Goa syllabus 2026-27 for Std 5 to 12: chapters, marks, deleted topics, exam pattern and official sources. By Hinde Classes, Bicholim.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--teal:#0B4F4A;--teal2:#127369;--coral:#FF6B54;--gold:#E0A93B;--ink:#16302d;--mute:#5d6f6c;--line:rgba(11,79,74,.12);
@@ -78,9 +78,9 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
   </header>
 
   <section class="glass hero">
-    <div class="kicker">Academic year 2026-27 · Std 6 to 12</div>
+    <div class="kicker">Academic year 2026-27 · Std 5 to 12</div>
     <h1>Goa Board Syllabus Portal</h1>
-    <p>Chapters, marks, deleted topics and exam pattern for every class, from the Goa Board (GBSHSE, Std 9–12) and SCERT Goa (Std 6–8). Tap a class, then a subject. Chapters with a 🎮 have a free practice game.</p>
+    <p>Chapters, marks, deleted topics and exam pattern for every class, from the Goa Board (GBSHSE, Std 9–12) and SCERT Goa (Std 5–8). Tap a class, then a subject. Chapters with a 🎮 have a free practice game.</p>
   </section>
 
   <section class="glass tools noprint">
@@ -98,7 +98,7 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
     <p class="note" style="margin-top:6px">Always confirm with your school. The Board can issue changes during the year.</p>
     <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px">
       <li><a href="https://www.gbshse.in/" target="_blank" rel="noopener">GBSHSE – gbshse.in</a> → Study Material (syllabus, assessment scheme and model papers for Std 9–12)</li>
-      <li><a href="https://scert.goa.gov.in/?page_id=346" target="_blank" rel="noopener">SCERT Goa – Circulars</a> (Std 6–8 academic calendars, SE-1 / SE-2 sample papers and date sheets)</li>
+      <li><a href="https://scert.goa.gov.in/?page_id=346" target="_blank" rel="noopener">SCERT Goa – Circulars</a> (Std 5–8 academic calendars, SE-1 / SE-2 sample papers and date sheets)</li>
       <li><a href="https://drive.google.com/drive/folders/1oWWpdDSn-ASqTSFcN-BvX1F8Mk1qHmTU" target="_blank" rel="noopener">SCERT Goa – Academic Calendars 2026-27 (Grades 1–8)</a>, one file per subject; revised calendars per SCERT letter of 19.08.2026</li>
       <li><a href="https://scert.goa.gov.in/?page_id=2140" target="_blank" rel="noopener">SCERT Goa – Textbooks for Class I to VIII</a></li>
     </ul>
@@ -115,6 +115,7 @@ mark{background:rgba(224,169,59,.35);border-radius:3px;padding:0 1px}
 const GBSHSE = "https://www.gbshse.in/";
 const G = "https://www.gbshse.in/Admin_website_api/Files/study_material/";
 const SCERT_CIRC = "https://scert.goa.gov.in/?page_id=346";
+const SCERT_G5 = "https://drive.google.com/drive/folders/1Lsk5fEOytfsuf_nspCB5iEfF3Pj2VIc-";
 const SCERT_G6 = "https://drive.google.com/drive/folders/1BnVPpkRcykGGaVRurr5ETXR_6x4KtbJ1";
 const SCERT_G7 = "https://drive.google.com/drive/folders/12NxFzTex-WIxr9PkyPU6rE6bvoYqGBic";
 const SCERT_G8 = "https://drive.google.com/drive/folders/1dOpPbk4RrR9_m2WNxsM3cUTMAaodmGbJ";
@@ -124,6 +125,29 @@ const ssc = "Goa Board SSC 2026-27 subject tables";
 const hssc = "Goa Board HSSC 2026-27 subject tables";
 
 const DATA = [
+{std: 5, title: "Std 5", board: "SCERT Goa (Preparatory Stage)", facts: [["Semester I", "6 Jun – 10 Oct 2026 · SE-1 exam 5–10 Oct 2026"], ["Semester II", "12 Oct 2026 – Mar 2027 · SE-2 exam 11–17 Mar 2027"], ["Papers", "Common SE papers set by SCERT; Maths and English 30 marks per semester"], ["Source", "SCERT Goa Academic Calendar 2026-27, Grade 5 (one file per subject)"]],
+ subjects: [
+  {name: "Mathematics", book: "Maths Mela – Grade 5", status: "scert", src: ["SCERT Goa – Grade 5 Mathematics Academic Calendar 2026-27", SCERT_G5], chapters: [
+    {g:"Semester I · SE-1 (5–10 Oct 2026) – 30 marks"},[1,"We the Travellers – I",4,null,null,"Jun"],[3,"Angles and Turns",3,null,null,"Jul"],[2,"Fractions",5,null,null,"Jul"],
+    [7,"Shapes and Patterns",4,null,null,"Jul"],[4,"We the Travellers – II",5,null,null,"Aug"],[5,"Far and Near",5,null,null,"Aug"],[6,"The Dairy Farm",4,null,null,"Sep"],
+    {g:"Semester II · SE-2 (11–17 Mar 2027) – 30 marks"},[8,"Weight and Capacity",5,null,null,"Oct"],[10,"Symmetrical Design",3,null,null,"Oct"],[13,"Animal Jumps",4,null,null,"Nov"],
+    [14,"Maps and Locations",2,null,null,"Dec"],[9,"Coconut Farm",5,null,null,"Jan"],[15,"Data through Pictures",4,null,null,"Jan"],[11,"Grandmother's Quilt",4,null,null,"Feb"],[12,"Racing Seconds",3,null,null,"Feb"]],
+   note: "Chapters are taught in the order shown (not book order)."},
+  {name: "EVS – Our Wondrous World", book: "Our Wondrous World – Grade 5", status: "scert", src: ["SCERT Goa – Grade 5 Our Wondrous World Academic Calendar 2026-27", SCERT_G5], chapters: [
+    {g:"Semester I · SE-1 (5–10 Oct 2026) – 30 marks"},[10,"Earth – Our Shared Home",6,null,null,"Jun"],[1,"Water – The Essence of Life",7,null,null,"Jul"],[2,"Journey of a River",7,null,null,"Jul"],
+    [3,"The Mystery of Food",5,null,null,"Aug"],[4,"Our School – A Happy Place",5,null,null,"Aug–Sep"],
+    {g:"Semester II · SE-2 (11–17 Mar 2027)"},[5,"Our Vibrant Country",6,null,null,"Nov–Dec"],[6,"Some Unique Places",7,null,null,"Jan"],[7,"Energy – How Things Work",6,null,null,"Jan"],
+    [8,"Clothes – How Things are Made",6,null,null,"Feb"],[9,"Rhythms of Nature",6,null,null,"Feb"]],
+   note: "Chapters are taught in the order shown (Unit 5 chapter 10 comes first, chapter 9 last). Marks as printed in the calendar."},
+  {name: "English (R2)", book: "Santoor – Grade 5", status: "scert", src: ["SCERT Goa – Grade 5 R2 English Academic Calendar 2026-27", SCERT_G5], chapters: [
+    {g:"First Summative Evaluation (Oct 2026) – 30 marks"},["U3","Water – The Frog",5,null,null,"Jun"],["U3","What a Tank!",8,null,null,"Jul"],["U1","Let's Have Fun – Papa's Spectacles",4,null,null,"Jul"],
+    ["U2","My Colourful World – The Wise Parrot",8,null,null,"Aug"],["U2","The Rainbow",5,null,null,"Sep"],
+    {g:"Second Summative Evaluation (Mar 2027) – 30 marks"},["U1","Gone with the Scooter",7,null,null,"Oct"],["U4","Ups and Downs – Gilli Danda",4,null,null,"Nov"],
+    ["U4","The Decision of the Panchayat",7,null,null,"Dec"],["U5","Work is Worship – Vocation",5,null,null,"Jan"],["U5","Glass Bangles",7,null,null,"Feb"]],
+   note: "4 activities are completed each semester for internal assessment."},
+  {name: "Languages (Konkani · Marathi R1 · Urdu R2)", book: "SCERT Goa language textbooks – Grade 5", status: "book", pending: "SCERT has published a separate Grade 5 calendar for Konkani, Marathi (R1) and Urdu (R2) in the same folder – open it for lesson lists.", src: ["SCERT Goa – Grade 5 Academic Calendar folder", SCERT_G5]},
+  {name: "Art Education · Physical Education", book: "Activity-based", status: "book", pending: "Separate SCERT Grade 5 calendars for Art and PE are in the same folder (activity plans, no written paper).", src: ["SCERT Goa – Grade 5 Academic Calendar folder", SCERT_G5]}
+ ]},
 {std: 6, title: "Std 6", board: "SCERT Goa (Middle Stage)", facts: [["Semester I", "1 Apr – 10 Oct 2026 · SE-1 exam 5–10 Oct 2026"], ["Semester II", "12 Oct 2026 – 24 Mar 2027 · SE-2 exam 11–17 Mar 2027"], ["Papers", "Common SE papers set by SCERT; most subjects 50 marks per semester"], ["Source", "SCERT Goa Academic Calendar 2026-27, Grade 6 (one file per subject)"]],
  subjects: [
   {name: "Mathematics", book: "Ganita Prakash – Grade 6", status: "scert", src: ["SCERT Goa – Grade 6 Mathematics Academic Calendar 2026-27", SCERT_G6], chapters: [
@@ -443,7 +467,7 @@ function draw() {
     const hits = DATA.map(c => [c, c.subjects.filter(s => text(s).includes(ql)).map(s => Object.assign({}, s, {chapters: (s.chapters || []).filter(ch => !Array.isArray(ch) || (ch[1] + " " + (ch[3] || "")).toLowerCase().includes(ql) || s.name.toLowerCase().includes(ql))}))]).filter(([, s]) => s.length);
     $("#out").innerHTML = hits.length ? hits.map(([c, s]) => classBlock(c, q, s)).join("") : `<div class="glass empty">No chapter matches “${esc(q)}”. Try another word.</div>`;
   } else {
-    const c = DATA.find(x => String(x.std) === String(cur)) || DATA[4];
+    const c = DATA.find(x => String(x.std) === String(cur)) || DATA.find(x => x.std === 10);
     $("#out").innerHTML = classBlock(c, "", c.subjects);
   }
 }
