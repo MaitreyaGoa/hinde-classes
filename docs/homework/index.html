@@ -191,6 +191,9 @@ li.faded{opacity:.75}
 .pick li>.who2{padding:10px 6px}
 .pick li:has(>.who2){display:flex;justify-content:space-between;align-items:center;opacity:.75}
 .qmore{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:8px;border-radius:12px;background:rgba(11,79,74,.06)}
+.subj{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.subj .stile{text-decoration:none;min-height:128px}.subj .ic{font-size:30px;line-height:1}.subj .ct{font-size:13.5px;color:var(--mute,#5b6b69)}
+.subj .stile.empty{opacity:.6}
 .chh{font:700 14px Poppins,sans-serif;color:var(--teal);padding-top:18px!important;border-top:0!important}
 .nmchip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pendbg);color:var(--pend);margin:4px 3px 0 0}.nmchip.on{background:var(--okbg);color:var(--ok)}
 .cbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -303,7 +306,7 @@ function setShell() {
   const nav = $("#nav");
   if (!u) { nav.classList.add("hide"); document.body.classList.remove("staff"); $("#tabbar").innerHTML = ""; $("#more").innerHTML = ""; return; }
   const items = u.role === "student"
-    ? [["home","My worksheet"],["history","All worksheets"],["account","Password"]]
+    ? [["home","My worksheet"],["history","Subjects"],["account","Password"]]
     : [["home","🏠 Today"],["students","👥 Students"],["worksheets","📚 Worksheets"]].concat(u.role === "admin" ? [["fees","💰 Fees"]] : [])
         .concat([["register","📊 Register"],["syllabus","📅 Syllabus"],["crash","🚀 Crash course"],["accounts","⚙️ Accounts"],["account","🔑 Password"]]);
   document.body.classList.toggle("staff", u.role !== "student");
@@ -338,7 +341,7 @@ document.addEventListener("click", e => {
   if (a && location.hash === "#" + a.dataset.h) { e.preventDefault(); route(); }
 });
 function markNav(h) {
-  document.querySelectorAll("#nav a, #tabbar a, #more a").forEach(a => a.classList.toggle("on", a.dataset.h === h || (h.startsWith("s-") && a.dataset.h === "students") || (h.startsWith("todo-") && a.dataset.h === "home")));
+  document.querySelectorAll("#nav a, #tabbar a, #more a").forEach(a => a.classList.toggle("on", a.dataset.h === h || (h.startsWith("s-") && a.dataset.h === "students") || (h.startsWith("todo-") && a.dataset.h === "home") || (h.startsWith("sub-") && a.dataset.h === "history")));
   const mb = document.getElementById("morebtn");   // highlight "More" when the open page lives in it
   if (mb) mb.classList.toggle("on", !!document.querySelector("#more a.on"));
 }
@@ -404,7 +407,9 @@ async function studentHome() {
       <div class="small"><b style="font:700 20px Poppins">${done}/${items.length}</b><br>worksheets done</div></div></div>
     <div class="glass tile s2"><div class="kicker">Streak</div><div class="big">🔥 ${streak}</div><div class="small mute">worksheets done in a row</div></div>
     <div class="glass tile s2"><div class="kicker">Teacher's note</div>${lastRemark ? `${lastRemark.stars ? `<div class="stars">${starsTxt(Number(lastRemark.stars))}</div>` : ""}<p style="margin:6px 0 0">${esc(lastRemark.remark || "Well done!")}</p><div class="small mute">${esc(nice(lastRemark.date))}</div>` : `<p class="mute small">Your teacher's remarks will appear here.</p>`}</div>
+    <div class="glass tile s6"><div class="th"><h2>📚 My subjects</h2><a class="btn sec sm" href="#history">All subjects</a></div><div id="hsubj"></div></div>
     <div class="glass tile s6"><h2>Recent worksheets</h2><ul class="list" id="recent"></ul></div></div>`;
+  myBySubject(items).then(subs => { const el = $("#hsubj"); if (el) el.innerHTML = subjTiles(subs); }).catch(() => {});
   drawStamp(cur, ws);
   drawList(items.slice(1, 6), "#recent", "Your earlier worksheets will appear here.");
 }
@@ -444,16 +449,53 @@ function drawList(items, sel, empty) {
   }).join("") : `<li class="mute">${esc(empty)}</li>`;
   document.querySelectorAll("[data-late]").forEach(b => b.onclick = () => submit(b.dataset.late, "class"));
 }
+// Student worksheets, folder-style: subjects first (always in this order), then the worksheets inside one subject.
+const SUBJECTS = [["maths","Mathematics","📐"],["science","Science","🔬"],["ss","Social Science","🌍"],["english","English","📖"],["hindi","Hindi","✍️"]];
+function subjKey(name) {
+  const n = String(name || "");
+  if (/math/i.test(n)) return "maths";
+  if (/social|history|geography|civics|s\.?\s?st/i.test(n)) return "ss";
+  if (/science|physics|chemistry|biology/i.test(n)) return "science";
+  if (/english/i.test(n)) return "english";
+  if (/hindi/i.test(n)) return "hindi";
+  return n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "other";
+}
+async function myBySubject(pre) {
+  const u = session.user;
+  const items = (pre || await myItems()).filter(it => sheetFor(u, it.date)).sort((a,b) => bySent(b, a));
+  const subs = SUBJECTS.map(([k, n, ic]) => ({k, n, ic, items: []}));
+  items.forEach(it => { const w = sheetFor(u, it.date); const k = subjKey(w.subject);
+    let sb = subs.find(x => x.k === k); if (!sb) { sb = {k, n: w.subject, ic: "📘", items: []}; subs.push(sb); }   // any other subject goes after Hindi
+    sb.items.push(it); });
+  return subs;
+}
+function subjTiles(subs) {
+  return `<div class="subj">${subs.map(sb => { const todo = sb.items.filter(i => i.status === "Pending" || i.status === "Redo").length;
+    const done = sb.items.filter(i => DONE.includes(i.status)).length;
+    return `<a class="glass stile ${sb.items.length ? "" : "empty"}" href="#sub-${esc(sb.k)}"><span class="ic">${sb.ic}</span><span class="nm">${esc(sb.n)}</span>
+      <span class="ct">${sb.items.length ? `<b>${sb.items.length}</b> worksheet${sb.items.length > 1 ? "s" : ""}${todo ? ` · <b style="color:var(--bad)">${todo} to do</b>` : ""}` : "No worksheets yet"}</span>
+      ${sb.items.length ? `<span class="bar"><i style="display:block;height:100%;width:${Math.round(done / sb.items.length * 100)}%;background:var(--teal)"></i></span>` : ""}</a>`; }).join("")}</div>`;
+}
 async function studentHistory() {
-  $("#app").innerHTML = `<div class="glass tile"><h2>All my worksheets</h2><ul class="list" id="all"><li class="mute">Loading…</li></ul></div>`;
-  let items; try { items = await myItems(); } catch (e) { return showErr(e); }
-  items = items.filter(it => sheetFor(session.user, it.date)).sort((a,b) => bySent(b, a));
-  if (!items.length) return drawList([], "#all", "No worksheets yet.");
-  // group by chapter (topic), newest topic first
+  $("#app").innerHTML = `<p class="mute">Loading…</p>`;
+  let subs; try { subs = await myBySubject(); } catch (e) { return showErr(e); }
+  $("#app").innerHTML = `<div class="glass tile" style="margin-bottom:14px;min-height:0"><h2 style="margin:0">📚 My subjects</h2>
+    <p class="small mute" style="margin:6px 0 0">Tap a subject to see all its worksheets.</p></div>${subjTiles(subs)}`;
+}
+async function studentSubject(k) {
+  $("#app").innerHTML = `<p class="mute">Loading…</p>`;
+  let subs; try { subs = await myBySubject(); } catch (e) { return showErr(e); }
+  const sb = subs.find(x => x.k === k);
+  if (!sb) { location.hash = "#history"; return; }
+  const head = `<div class="glass tile" style="margin-bottom:14px;min-height:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <a class="btn sec sm" href="#history">← Subjects</a><h2 style="margin:0">${sb.ic} ${esc(sb.n)}</h2>
+    <span class="small mute">${sb.items.length} worksheet${sb.items.length === 1 ? "" : "s"}</span></div>`;
+  if (!sb.items.length) { $("#app").innerHTML = head + `<div class="glass tile"><p class="mute" style="margin:0">No ${esc(sb.n)} worksheets yet. Your teacher will send them here, and you'll get a WhatsApp message.</p></div>`; return; }
+  // group by chapter, newest chapter first
   const order = [], by = {};
-  items.forEach(it => { const c = sheetFor(session.user, it.date); const k = c.subject + ": " + c.chapter; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(it); });
-  $("#app").innerHTML = order.map((k, i) => `<div class="glass tile" style="margin-bottom:14px"><h2>${esc(k)}</h2><ul class="list" id="grp${i}"></ul></div>`).join("");
-  order.forEach((k, i) => drawList(by[k], "#grp" + i, ""));
+  sb.items.forEach(it => { const c = String(sheetFor(session.user, it.date).chapter).split(" (")[0]; if (!by[c]) { by[c] = []; order.push(c); } by[c].push(it); });
+  $("#app").innerHTML = head + order.map((c, i) => `<div class="glass tile" style="margin-bottom:14px"><h2>${esc(c)}</h2><ul class="list" id="grp${i}"></ul></div>`).join("");
+  order.forEach((c, i) => drawList(by[c], "#grp" + i, ""));
 }
 
 /* ---------- admin / teacher ---------- */
@@ -1158,7 +1200,7 @@ function route() {
   try { const p = view(h); if (p && p.catch) p.catch(showErr); } catch (e) { showErr(e); }
 }
 function view(h) {
-  if (session.user.role === "student") return ({home: studentHome, history: studentHistory, account}[h] || studentHome)();
+  if (session.user.role === "student") { if (h.startsWith("sub-")) return studentSubject(h.slice(4)); return ({home: studentHome, history: studentHistory, account}[h] || studentHome)(); }
   if (h.startsWith("s-")) return adminStudent(h);
   if (h.startsWith("todo-")) { const el = document.getElementById(h); if (el) { el.scrollIntoView({behavior: "smooth"}); return; } }
   if (h === "home" || h === "students") OV = null;
