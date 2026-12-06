@@ -144,6 +144,71 @@
     "minutes": 120,
     "seq": 11,
     "game": "class-6-perimeter-and-area"
+   },
+   {
+    "id": "6GB-m-playing-with-constructions-1",
+    "subject": "Mathematics",
+    "chapter": "Playing with Constructions",
+    "ws": 1,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-playing-with-constructions-1",
+    "questions": 28,
+    "minutes": 115,
+    "seq": 12,
+    "game": null
+   },
+   {
+    "id": "6GB-m-playing-with-constructions-2",
+    "subject": "Mathematics",
+    "chapter": "Playing with Constructions",
+    "ws": 2,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-playing-with-constructions-2",
+    "questions": 24,
+    "minutes": 115,
+    "seq": 13,
+    "game": null
+   },
+   {
+    "id": "6GB-m-other-side-of-zero-4",
+    "subject": "Mathematics",
+    "chapter": "The Other Side of Zero (Integers)",
+    "ws": 4,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-other-side-of-zero-4",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 14,
+    "game": "class-6-the-other-side-of-zero"
+   },
+   {
+    "id": "6GB-m-fractions-4",
+    "subject": "Mathematics",
+    "chapter": "Fractions",
+    "ws": 4,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-fractions-4",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 15,
+    "game": "class-6-fractions"
+   },
+   {
+    "id": "6GB-m-perimeter-area-4",
+    "subject": "Mathematics",
+    "chapter": "Perimeter and Area",
+    "ws": 4,
+    "std": "Std 6 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/6GB/6GB-m-perimeter-area-4",
+    "questions": 24,
+    "minutes": 120,
+    "seq": 16,
+    "game": "class-6-perimeter-and-area"
    }
   ],
   "7GB": [
@@ -683,6 +748,106 @@
     "minutes": 70,
     "seq": 37,
     "game": null
+   },
+   {
+    "id": "7GB-m-beyond-the-point-3",
+    "subject": "Mathematics",
+    "chapter": "Another Peek Beyond the Point (Decimals – Mixed Problems)",
+    "ws": 3,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-beyond-the-point-3",
+    "questions": 26,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-beyond-the-point-3-x",
+      "questions": 31,
+      "minutes": 135
+     }
+    },
+    "seq": 38,
+    "game": "class-7-decimals-beyond-the-point"
+   },
+   {
+    "id": "7GB-m-connecting-the-dots-1",
+    "subject": "Mathematics",
+    "chapter": "Connecting the Dots… (Mean and Median)",
+    "ws": 1,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-connecting-the-dots-1",
+    "questions": 25,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-connecting-the-dots-1-x",
+      "questions": 30,
+      "minutes": 135
+     }
+    },
+    "seq": 39,
+    "game": null
+   },
+   {
+    "id": "7GB-m-connecting-the-dots-2",
+    "subject": "Mathematics",
+    "chapter": "Connecting the Dots… (Dot Plots and Double Bar Graphs)",
+    "ws": 2,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-connecting-the-dots-2",
+    "questions": 23,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-connecting-the-dots-2-x",
+      "questions": 28,
+      "minutes": 135
+     }
+    },
+    "seq": 40,
+    "game": null
+   },
+   {
+    "id": "7GB-m-constructions-and-tilings-1",
+    "subject": "Mathematics",
+    "chapter": "Constructions and Tilings (Perpendicular Bisector, Angle Bisector, Parallel Lines)",
+    "ws": 1,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-constructions-and-tilings-1",
+    "questions": 22,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-constructions-and-tilings-1-x",
+      "questions": 27,
+      "minutes": 135
+     }
+    },
+    "seq": 41,
+    "game": "class-7-constructions-and-tilings"
+   },
+   {
+    "id": "7GB-m-constructions-and-tilings-2",
+    "subject": "Mathematics",
+    "chapter": "Constructions and Tilings (60° Angles, Hexagons and Tilings)",
+    "ws": 2,
+    "std": "Std 7 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/7GB/7GB-m-constructions-and-tilings-2",
+    "questions": 25,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/7GB/7GB-m-constructions-and-tilings-2-x",
+      "questions": 30,
+      "minutes": 135
+     }
+    },
+    "seq": 42,
+    "game": "class-7-constructions-and-tilings"
    }
   ],
   "7ICSE": [
@@ -828,6 +993,71 @@
     "minutes": 120,
     "seq": 11,
     "game": null
+   },
+   {
+    "id": "7ICSE-m-data-handling-1",
+    "subject": "Mathematics",
+    "chapter": "Data Handling (Collection of Data, Tally Marks, Frequency Tables and Mean)",
+    "ws": 1,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-data-handling-1",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 12,
+    "game": null
+   },
+   {
+    "id": "7ICSE-m-data-handling-2",
+    "subject": "Mathematics",
+    "chapter": "Data Handling (Median, Mode and Bar Graphs)",
+    "ws": 2,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-data-handling-2",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 13,
+    "game": null
+   },
+   {
+    "id": "7ICSE-m-probability-1",
+    "subject": "Mathematics",
+    "chapter": "Probability (Experiments, Outcomes and Simple Events)",
+    "ws": 1,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-probability-1",
+    "questions": 27,
+    "minutes": 120,
+    "seq": 14,
+    "game": "class-10-probability"
+   },
+   {
+    "id": "7ICSE-m-mensuration-1",
+    "subject": "Mathematics",
+    "chapter": "Mensuration (Perimeter and Area of Rectangles, Squares, Triangles and Parallelograms)",
+    "ws": 1,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-mensuration-1",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 15,
+    "game": "class-8-proportional-reasoning"
+   },
+   {
+    "id": "7ICSE-m-mensuration-2",
+    "subject": "Mathematics",
+    "chapter": "Mensuration (Circles – Circumference and Area; Paths and Borders)",
+    "ws": 2,
+    "std": "Std 7 · ICSE",
+    "level": "Basic to Medium",
+    "file": "ws/7ICSE/7ICSE-m-mensuration-2",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 16,
+    "game": "class-8-proportional-reasoning"
    }
   ],
   "8GB": [
@@ -1182,6 +1412,71 @@
     "minutes": 60,
     "seq": 26,
     "game": null
+   },
+   {
+    "id": "8GB-m-proportional-reasoning-2-3",
+    "subject": "Mathematics",
+    "chapter": "Proportional Reasoning – 2 (Ratios in Maps, Pie Charts and Mixed Problems)",
+    "ws": 3,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-proportional-reasoning-2-3",
+    "questions": 25,
+    "minutes": 120,
+    "seq": 27,
+    "game": "class-8-proportional-reasoning"
+   },
+   {
+    "id": "8GB-m-geometric-themes-1",
+    "subject": "Mathematics",
+    "chapter": "Exploring Some Geometric Themes (Fractals; Faces, Edges and Vertices)",
+    "ws": 1,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-geometric-themes-1",
+    "questions": 27,
+    "minutes": 120,
+    "seq": 28,
+    "game": "class-8-geometric-themes"
+   },
+   {
+    "id": "8GB-m-geometric-themes-2",
+    "subject": "Mathematics",
+    "chapter": "Exploring Some Geometric Themes (Nets, Shortest Paths, Projections and Views)",
+    "ws": 2,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-geometric-themes-2",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 29,
+    "game": "class-8-geometric-themes"
+   },
+   {
+    "id": "8GB-m-tales-by-dots-and-lines-1",
+    "subject": "Mathematics",
+    "chapter": "Tales by Dots and Lines (Mean as Balance, Changing Data, Median and Finding the Unknown)",
+    "ws": 1,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-tales-by-dots-and-lines-1",
+    "questions": 26,
+    "minutes": 120,
+    "seq": 30,
+    "game": "class-7-finding-the-unknown"
+   },
+   {
+    "id": "8GB-m-tales-by-dots-and-lines-2",
+    "subject": "Mathematics",
+    "chapter": "Tales by Dots and Lines (Line Graphs, Spreadsheets, Activity Strips and Data Puzzles)",
+    "ws": 2,
+    "std": "Std 8 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/8GB/8GB-m-tales-by-dots-and-lines-2",
+    "questions": 24,
+    "minutes": 120,
+    "seq": 31,
+    "game": "class-8-tales-by-dots-and-lines"
    }
   ],
   "9GB": [
@@ -1496,6 +1791,71 @@
     "minutes": 90,
     "seq": 24,
     "game": null
+   },
+   {
+    "id": "9GB-m-herons-formula-3",
+    "subject": "Mathematics",
+    "chapter": "Heron's Formula",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-herons-formula-3",
+    "questions": 22,
+    "minutes": 115,
+    "seq": 25,
+    "game": "class-9-herons-formula"
+   },
+   {
+    "id": "9GB-m-circles-3",
+    "subject": "Mathematics",
+    "chapter": "Circles (Mixed Problems: Chords, Arcs and Angles)",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-circles-3",
+    "questions": 22,
+    "minutes": 120,
+    "seq": 26,
+    "game": null
+   },
+   {
+    "id": "9GB-m-coordinate-geometry-2",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "ws": 2,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-coordinate-geometry-2",
+    "questions": 23,
+    "minutes": 120,
+    "seq": 27,
+    "game": null
+   },
+   {
+    "id": "9GB-m-linear-equations-3",
+    "subject": "Mathematics",
+    "chapter": "Linear Equations in Two Variables (Mixed Problems and Applications)",
+    "ws": 3,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-linear-equations-3",
+    "questions": 24,
+    "minutes": 120,
+    "seq": 28,
+    "game": "class-9-two-variables-one-line"
+   },
+   {
+    "id": "9GB-m-areas-parallelograms-triangles-1",
+    "subject": "Mathematics",
+    "chapter": "Areas of Parallelograms and Triangles",
+    "ws": 1,
+    "std": "Std 9 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/9GB/9GB-m-areas-parallelograms-triangles-1",
+    "questions": 23,
+    "minutes": 115,
+    "seq": 29,
+    "game": "class-9-areas-of-parallelograms-and-triangles"
    }
   ],
   "9CBSE": [
@@ -1697,6 +2057,106 @@
     },
     "seq": 11,
     "game": "class-9-weighted-averages-and-data"
+   },
+   {
+    "id": "9CBSE-m-world-of-algorithms-1",
+    "subject": "Mathematics",
+    "chapter": "The World of Algorithms (Ch 11)",
+    "ws": 1,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-world-of-algorithms-1",
+    "questions": 24,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-world-of-algorithms-1-x",
+      "questions": 29,
+      "minutes": 135
+     }
+    },
+    "seq": 12,
+    "game": "class-9-world-of-algorithms"
+   },
+   {
+    "id": "9CBSE-m-world-of-algorithms-2",
+    "subject": "Mathematics",
+    "chapter": "The World of Algorithms (Ch 11)",
+    "ws": 2,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-world-of-algorithms-2",
+    "questions": 23,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-world-of-algorithms-2-x",
+      "questions": 28,
+      "minutes": 135
+     }
+    },
+    "seq": 13,
+    "game": "class-9-world-of-algorithms"
+   },
+   {
+    "id": "9CBSE-m-quadrilaterals-3",
+    "subject": "Mathematics",
+    "chapter": "Quadrilaterals (Ch 12)",
+    "ws": 3,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-quadrilaterals-3",
+    "questions": 23,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-quadrilaterals-3-x",
+      "questions": 28,
+      "minutes": 140
+     }
+    },
+    "seq": 14,
+    "game": "class-9-quadrilaterals"
+   },
+   {
+    "id": "9CBSE-m-understanding-data-3",
+    "subject": "Mathematics",
+    "chapter": "How Quantities Combine: Understanding Data (Ch 10)",
+    "ws": 3,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-understanding-data-3",
+    "questions": 22,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-understanding-data-3-x",
+      "questions": 27,
+      "minutes": 135
+     }
+    },
+    "seq": 15,
+    "game": "class-9-weighted-averages-and-data"
+   },
+   {
+    "id": "9CBSE-m-surface-area-volume-3",
+    "subject": "Mathematics",
+    "chapter": "Math of Space: Surface Area and Volume (Ch 14)",
+    "ws": 3,
+    "std": "Std 9 · CBSE",
+    "level": "Basic to Medium",
+    "file": "ws/9CBSE/9CBSE-m-surface-area-volume-3",
+    "questions": 22,
+    "minutes": 115,
+    "variants": {
+     "x": {
+      "file": "ws/9CBSE/9CBSE-m-surface-area-volume-3-x",
+      "questions": 27,
+      "minutes": 135
+     }
+    },
+    "seq": 16,
+    "game": "class-9-surface-area-and-volume"
    }
   ],
   "10GB": [
@@ -1842,6 +2302,71 @@
     "minutes": 115,
     "seq": 11,
     "game": "class-10-polynomials"
+   },
+   {
+    "id": "10GB-m-circles-1",
+    "subject": "Mathematics",
+    "chapter": "Circles (Tangents)",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-circles-1",
+    "questions": 25,
+    "minutes": 115,
+    "seq": 12,
+    "game": "class-10-circles-tangents"
+   },
+   {
+    "id": "10GB-m-circles-2",
+    "subject": "Mathematics",
+    "chapter": "Circles (Tangents from an External Point)",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-circles-2",
+    "questions": 23,
+    "minutes": 120,
+    "seq": 13,
+    "game": "class-10-circles-tangents"
+   },
+   {
+    "id": "10GB-m-areas-related-to-circles-1",
+    "subject": "Mathematics",
+    "chapter": "Areas Related to Circles",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-areas-related-to-circles-1",
+    "questions": 24,
+    "minutes": 120,
+    "seq": 14,
+    "game": "class-10-areas-related-to-circles"
+   },
+   {
+    "id": "10GB-m-areas-related-to-circles-2",
+    "subject": "Mathematics",
+    "chapter": "Areas Related to Circles",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-areas-related-to-circles-2",
+    "questions": 22,
+    "minutes": 120,
+    "seq": 15,
+    "game": "class-10-areas-related-to-circles"
+   },
+   {
+    "id": "10GB-m-surface-areas-volumes-1",
+    "subject": "Mathematics",
+    "chapter": "Surface Areas and Volumes",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Basic to Medium",
+    "file": "ws/10GB/10GB-m-surface-areas-volumes-1",
+    "questions": 22,
+    "minutes": 120,
+    "seq": 16,
+    "game": "class-10-surface-areas-and-volumes"
    }
   ],
   "10ADV": [
@@ -1987,6 +2512,71 @@
     "minutes": 120,
     "seq": 11,
     "game": "class-10-surface-areas-and-volumes"
+   },
+   {
+    "id": "10ADV-m-linear-quadratic-equations-2",
+    "subject": "Mathematics",
+    "chapter": "Pair of Linear Equations and Quadratic Equations – Board Challenge",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-linear-quadratic-equations-2",
+    "questions": 17,
+    "minutes": 120,
+    "seq": 12,
+    "game": "class-10-pair-of-linear-equations"
+   },
+   {
+    "id": "10ADV-m-arithmetic-progressions-2",
+    "subject": "Mathematics",
+    "chapter": "Arithmetic Progressions – Board Challenge",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-arithmetic-progressions-2",
+    "questions": 16,
+    "minutes": 120,
+    "seq": 13,
+    "game": "class-10-arithmetic-progressions"
+   },
+   {
+    "id": "10ADV-m-triangles-2",
+    "subject": "Mathematics",
+    "chapter": "Triangles – Board Challenge",
+    "ws": 2,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-triangles-2",
+    "questions": 15,
+    "minutes": 120,
+    "seq": 14,
+    "game": "class-10-triangles"
+   },
+   {
+    "id": "10ADV-m-circles-1",
+    "subject": "Mathematics",
+    "chapter": "Circles – Board Challenge",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-circles-1",
+    "questions": 15,
+    "minutes": 120,
+    "seq": 15,
+    "game": "class-10-circles-tangents"
+   },
+   {
+    "id": "10ADV-m-statistics-1",
+    "subject": "Mathematics",
+    "chapter": "Statistics – Board Challenge",
+    "ws": 1,
+    "std": "Std 10 · Goa Board",
+    "level": "Advanced (95%+ target)",
+    "file": "ws/10ADV/10ADV-m-statistics-1",
+    "questions": 15,
+    "minutes": 120,
+    "seq": 16,
+    "game": "class-10-statistics"
    }
   ]
  }
