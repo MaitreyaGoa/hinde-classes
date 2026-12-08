@@ -85,7 +85,7 @@ nav{display:flex}nav a{padding:11px 13px;color:var(--ink);text-decoration:none;f
 .seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid #fff}.seg button{border:0;background:none;min-height:44px;padding:8px 20px;border-radius:999px;font:600 15px Inter,sans-serif;color:var(--deep);cursor:pointer}.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 14px}
 .years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.yr{padding:18px;display:grid;gap:14px}
-.yr.big{grid-column:span 2;background:rgba(255,255,255,.82)}.yr .h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.yr h3{font-size:27px}.yr.big h3{font-size:40px}
+.yr.big{grid-column:span 2;background:rgba(255,255,255,.82)}.yr .h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.yr h3{font-size:27px}.yr.big h3{font-size:40px}.ky{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--mid)}
 .done{display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;min-height:44px;margin:-6px -6px 0 0;padding:6px;font:500 14px Inter,sans-serif;color:var(--mute)}
 .done i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--deep);transition:background .2s}.done[aria-pressed=true] i{background:var(--deep);box-shadow:inset 0 0 0 1px #fff}.done[aria-pressed=true]{color:var(--deep);font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{padding:8px 6px;min-height:44px;font-size:14.5px}
@@ -97,7 +97,7 @@ nav{display:flex}nav a{padding:11px 13px;color:var(--ink);text-decoration:none;f
   <p class="lead">Choose your class. After solving a paper, darken its circle to keep count on this device.</p>
   <div class="bar"><div class="seg" id="seg1" role="group" aria-label="Class"></div><span id="count" class="small" aria-live="polite"></span></div>
   <div class="years" id="years"></div>
-  <p class="small" style="margin-top:12px">Papers open from AGMTA's own Google Drive. AGMTA lists no papers for 2020 and 2021, has not yet added 2025, and has not published answer keys.</p>
+  <p class="small" style="margin-top:12px">These are all the question papers on AGMTA's website, checked on 8 December 2026. AGMTA lists none for 2020, 2021 and 2025. Official answer keys are available only for 2017. The files are stored in AGMTA's Google Drive.</p>
 </section>
 
 <style>
@@ -164,8 +164,9 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}footer p+p{margin-to
     <div class="glass" style="grid-column:1/-1"><h3>Common questions</h3>
       <details><summary>Is there negative marking?</summary><p>The instructions printed on the 2024 papers do not mention any. If yours also has none, never leave a circle blank. Read the instructions on the day, because they can change.</p></details>
       <details><summary>Does the test include last year's chapters?</summary><p>Yes. The circular sets the portion as all maths up to the previous class plus the listed chapters of your own class.</p></details>
+      <details><summary>Are the older papers in the same format?</summary><p>Not always. In 2017, questions 1 to 45 had options and 46 to 50 needed written answers. The 2024 papers are fully multiple choice. Read the instructions on each paper first.</p></details>
       <details><summary>Which paper should I start with?</summary><p>Start with 2019 or 2022 to learn the level. Save 2023 and 2024 for full timed practice near the test.</p></details>
-      <details><summary>How do I check my answers to old papers?</summary><p>AGMTA has not published answer keys. Bring your doubts to your teacher, or to us at Hinde Classes.</p></details></div>
+      <details><summary>How do I check my answers to old papers?</summary><p>AGMTA has published official answer keys only for 2017. Open a 2017 paper above and choose Answer key. For other years, bring your doubts to your teacher, or to us at Hinde Classes.</p></details></div>
   </div>
 </section>
 
@@ -178,6 +179,11 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}footer p+p{margin-to
 <style>
 dialog{border:0;border-radius:18px;padding:0;max-width:min(94vw,760px);max-height:94vh;color:var(--ink)}dialog::backdrop{background:rgba(0,30,40,.72)}
 #certD img{display:block;width:100%;height:auto}.x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:8px 8px 8px 18px;font-weight:600}
+#pap{width:min(1100px,98vw);max-width:none;height:96dvh;max-height:none;overflow:hidden}#pap[open]{display:flex;flex-direction:column}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px 10px 18px}.ph b{font:600 18px Poppins;color:var(--deep);margin-right:auto}.ph .btn{min-height:44px;padding:8px 15px;font-size:14.5px}
+.pv{position:relative;flex:1;min-height:0;background:#e9eff1}.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.pv .ld{position:absolute;inset:40% 20px auto;text-align:center;color:var(--mute)}
+#keyP{position:absolute;z-index:1;inset:0;overflow:auto;background:#fff;padding:18px}.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0}.kg span{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.kg b{color:var(--deep);float:right}
+@media(max-width:640px){#pap{width:100vw;height:100dvh;border-radius:0;margin:0}.ph{padding:8px}.ph b{flex:0 0 calc(100% - 92px);font-size:17px;margin:0;padding-left:8px}.ph .btn{flex:1 1 auto;padding:8px 6px;white-space:nowrap}.ph #px{flex:0 0 84px}}
 #ask{padding:26px;max-width:420px}#ask p{margin:8px 0 18px}
 #exam{max-width:860px;margin:0 auto;padding:14px 16px 110px}
 .eb{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.88)}.eb b{font-family:Poppins;color:var(--deep)}.tm{margin-left:auto;font:600 21px Poppins;font-variant-numeric:tabular-nums;color:var(--deep)}.tm.low{color:var(--no)}
@@ -192,6 +198,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(94vw,760px);max-heigh
 </style>
 <div id="exam" hidden></div>
 <dialog id="certD" aria-label="Merit certificate"><div class="x"><span>State Rank 2, Std IX, 2009</span><button class="btn line" data-close>Close</button></div><img src="certificate-mct-2009.jpg" width="962" height="1295" alt="Merit certificate awarded to Maitreya M. Hinde by AGMTA and the State Institute of Education, Government of Goa"></dialog>
+<dialog id="pap" aria-labelledby="pt"><div class="ph"><b id="pt"></b><button class="btn" id="px" data-close>Close</button><button class="btn line" id="pk">Answer key</button><a class="btn line" id="pd" target="_blank" rel="noopener">Download</a><a class="btn line" id="po" target="_blank" rel="noopener">Open in Drive</a></div><div class="pv"><p class="ld">Loading the paper. If it does not appear, choose Open in Drive.</p><iframe id="pf" title="Question paper" allow="fullscreen"></iframe><div id="keyP" hidden></div></div></dialog>
 <dialog id="ask" aria-label="Submit test"><h3>Submit your test?</h3><p id="askT"></p><div class="acts"><button class="btn" id="yes">Submit test</button><button class="btn line" data-close>Keep working</button></div></dialog>
 
 <script src="mocks.js"></script>
@@ -216,6 +223,11 @@ const SYL={7:'Integers|Fractions|Simple equations|Lines and angles|Triangles and
 8:'Rational numbers|Linear equations in one variable|Understanding quadrilaterals|Data handling|Squares and square roots|Cubes and cube roots|Comparing quantities|Algebraic expressions and identities|Mensuration|Exponents and powers',
 9:"Number systems|Polynomials|Coordinate geometry|Linear equations in two variables|Lines and angles|Triangles|Quadrilaterals|Circles|Heron's formula|Surface areas and volumes",
 10:'Real numbers|Polynomials|Pair of linear equations|Quadratic equations|Arithmetic progressions|Triangles|Trigonometry|Circles|Areas related to circles|Surface areas and volumes|Coordinate geometry'};
+// Official keys, copied from AGMTA's MCT 2017 answer key pages (Q46 to 50 are written answers)
+const KEYS={'7-2017':'C,A,B,B,B,D,B,D,B,B,C,B,C,B,C,B,B,D,D,B,A,A,A,D,B,D,A,B,B,D,A,D,A,D,C,A,A,C,C,C,D,B,D,B,C,510,30,75%,20%,3:5',
+'8-2017':'D,D,B,B,C,D,A,D,B,D,C,B,A,B,C,D,C,A,C,D,D,C,C,C,B,B,B,C,C,D,D,C,D,C,X,D,B,A,B,A,B,B,B,C,D,Rs.10816,6.4,37000,4,840',
+'9-2017':'B,B,D,A,D,B,D,A,B,C,C,A,C,A,D,C,B,A,D,A,B,D,C,C,B,D,C,A,D,C,D,C,B,C,A,B,D,C,C,B,D,D,B,A,C,5,81,4 cm,48°,33 cm',
+'10-2017':'C,C,D,A,C,B,D,C,A,C,D,D,A,B,C,D,B,B,C,A,A,C,B,D,D,D,B,C,A,D,B,D,C,D,B,D,A,C,D,A,C,C,B,C,D,½,16.5,3,72,60'};
 const CUT={7:74,8:82,9:80,10:80};
 
 // the rank, darkened on an answer sheet
@@ -227,8 +239,8 @@ function paint(){
   for(const id of ['#seg1','#seg2'])$(id).innerHTML=CL.map(c=>`<button data-c="${c}" aria-pressed="${c===cls}">Std ${ROM[c]}</button>`).join('');
   const ix=CL.indexOf(cls)+1;
   $('#years').innerHTML=PAPERS.map((p,i)=>{const k=cls+'-'+p[0],d=!!done[k],nm=`Std ${ROM[cls]} ${p[0]}`;
-    return `<div class="glass yr${i===0||i===3||i===8||i===11?' big':''}"><div class="h"><h3>${p[0]}</h3><button class="done" data-k="${k}" aria-pressed="${d}" aria-label="Mark ${nm} as solved"><span>${d?'Solved':'Not yet'}</span><i></i></button></div>
-    <div class="two"><a class="btn" href="https://drive.google.com/file/d/${p[ix]}/view" target="_blank" rel="noopener" aria-label="View ${nm} paper">View</a><a class="btn line" href="https://drive.google.com/uc?export=download&id=${p[ix]}" target="_blank" rel="noopener" aria-label="Download ${nm} paper">Download</a></div></div>`}).join('');
+    return `<div class="glass yr${i===0||i===3||i===8||i===11?' big':''}"><div class="h"><h3>${p[0]}${KEYS[k]?'<small class="ky">with answer key</small>':''}</h3><button class="done" data-k="${k}" aria-pressed="${d}" aria-label="Mark ${nm} as solved"><span>${d?'Solved':'Not yet'}</span><i></i></button></div>
+    <div class="two"><a class="btn" data-p="${p[0]}" href="https://drive.google.com/file/d/${p[ix]}/view" target="_blank" rel="noopener" aria-label="View ${nm} paper">View</a><a class="btn line" href="https://drive.google.com/uc?export=download&id=${p[ix]}" target="_blank" rel="noopener" aria-label="Download ${nm} paper">Download</a></div></div>`}).join('');
   $('#count').textContent=`Std ${ROM[cls]}: ${PAPERS.filter(p=>done[cls+'-'+p[0]]).length} of ${PAPERS.length} papers solved`;
   $('#topics').innerHTML=SYL[cls].split('|').map(t=>`<li>${t}</li>`).join('');
   $('#sylNote').textContent=`Plus all maths up to Std ${{7:'VI',8:'VII',9:'VIII',10:'IX'}[cls]}. This is the portion in AGMTA's 2023-24 circular, the latest one on its website. Check with your school for this year's list.`;
@@ -241,6 +253,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-k
   if(t.dataset.c){const g=t.parentNode.id;cls=+t.dataset.c;set('class',cls);paint();$(`#${g} [data-c="${cls}"]`).focus({preventScroll:true})}
   else if(t.dataset.k){const k=t.dataset.k;done[k]?delete done[k]:done[k]=1;set('done',done);paint();$(`[data-k="${k}"]`).focus({preventScroll:true})}
   else t.closest('dialog').close()});
+// paper viewer: opens the paper on this page; plain link still works if the click is modified
+$('#years').addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  const y=a.dataset.p,id=PAPERS.find(p=>p[0]===y)[CL.indexOf(cls)+1],key=KEYS[cls+'-'+y];
+  $('#pt').textContent=`Std ${ROM[cls]}, ${y}`;$('#po').href=a.href;$('#pd').href='https://drive.google.com/uc?export=download&id='+id;
+  $('#pk').hidden=!key;$('#pk').textContent='Answer key';$('#keyP').hidden=true;
+  if(key)$('#keyP').innerHTML=`<h3>Official answer key, Std ${ROM[cls]}, 2017</h3><div class="kg">${key.split(',').map((v,i)=>`<span>${i+1} <b>${v}</b></span>`).join('')}</div><p class="small">As published by AGMTA. Questions 46 to 50 are written answers.${key.includes(',X,')?' AGMTA marked question 35 with an X and gave no option for it.':''}</p>`;
+  $('#pf').src=`https://drive.google.com/file/d/${id}/preview`;$('#pap').showModal()});
+$('#pk').onclick=()=>{const k=$('#keyP');k.hidden=!k.hidden;$('#pk').textContent=k.hidden?'Answer key':'Back to paper'};
+$('#pap').addEventListener('close',()=>{$('#pf').src='about:blank'});
 $('#openCert').onclick=()=>$('#certD').showModal();
 $('#certD').onclick=e=>{if(e.target.id==='certD')e.target.close()};
 
